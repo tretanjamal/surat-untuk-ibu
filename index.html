@@ -2,45 +2,47 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#1d5a48">
+<meta name="theme-color" content="#f4bccb">
 <title>Surat untuk Ibu</title>
 <meta name="description" content="Ada surat untukmu. Buka segelnya untuk membaca.">
 <meta property="og:title" content="Surat untuk Ibu">
 <meta property="og:description" content="Ada surat untukmu. Buka segelnya untuk membaca.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect y='5' width='32' height='23' rx='2' fill='%23f6e9cc'/%3E%3Cpath d='M0 6l16 13L32 6' fill='none' stroke='%231d5a48' stroke-width='2'/%3E%3Ccircle cx='16' cy='18' r='6' fill='%23a3221f'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect y='5' width='32' height='23' rx='2' fill='%23f6e9cc'/%3E%3Cpath d='M0 6l16 13L32 6' fill='none' stroke='%238a1f47' stroke-width='2'/%3E%3Ccircle cx='16' cy='18' r='6' fill='%23a3221f'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Bad+Script&display=swap">
 <style>
 :root{
-  --daun:#1d5a48; --daun-tua:#123f32; --daun-muda:#2f7a62;
-  --melati:#fffdf6; --kuning:#e9b23c; --segel:#a3221f; --segel-tua:#7c1614;
+  --latar:#f4bccb; --teks:#5a1030; --tua:#8a1f47; --utama:#b3245a;
+  --melati:#fffdf6; --bayang:#7a1f4580;
   --tinta:#1f2f5c; --kertas:#f6e9cc; --kertas-tua:#e6d3a8; --garis:#1f2f5c22;
   --tangan:"Bad Script","Segoe Script","Bradley Hand",cursive;
   --ui:"Alegreya Sans","Segoe UI",system-ui,sans-serif;
   --baris:42px;
 }
-[data-kertas="1"]{--kertas:#f8dcd9;--kertas-tua:#e9bcb8}
+[data-kertas="0"]{--kertas:#f6e9cc;--kertas-tua:#e6d3a8}
+[data-kertas="1"]{--kertas:#fde8ea;--kertas-tua:#f0c3ca}
 [data-kertas="2"]{--kertas:#dcebcb;--kertas-tua:#bdd3a4}
 [data-kertas="3"]{--kertas:#d8e7f1;--kertas-tua:#b4cddd}
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
-html{background:var(--daun);-webkit-text-size-adjust:100%}
-body{min-height:100vh;min-height:100dvh;color:var(--melati);font:400 19px/1.5 var(--ui);overflow-x:hidden}
+html{background:var(--latar);-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh;color:var(--teks);font:400 19px/1.5 var(--ui);overflow-x:hidden}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation}
-:focus-visible{outline:3px solid var(--kuning);outline-offset:3px}
+button,a,label{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--teks);outline-offset:3px}
 [tabindex="-1"]:focus{outline:none}
 h1,h2{font-family:var(--tangan);font-weight:400;line-height:1.35;text-wrap:balance}
 a{color:inherit}
 
 /* ---------- tombol ---------- */
-.tombol{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;padding:10px 22px;border:2px solid var(--melati);border-radius:6px;background:none;font-weight:700;font-size:20px;text-decoration:none;text-align:center;transition:background .2s,color .2s}
-.tombol:hover{background:var(--melati);color:var(--daun-tua)}
-.tombol.utama{background:var(--segel);border-color:var(--segel)}
-.tombol.utama:hover{background:var(--segel-tua);border-color:var(--segel-tua);color:var(--melati)}
+.tombol{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;padding:10px 22px;border:2px solid var(--tua);border-radius:6px;background:none;font-weight:700;font-size:20px;text-decoration:none;text-align:center;transition:background .2s,color .2s}
+.tombol:hover{background:var(--melati)}
+.tombol.utama{background:var(--utama);border-color:var(--utama);color:#fff}
+.tombol.utama:hover{background:var(--tua);border-color:var(--tua)}
 .polos{background:none;border:0;padding:10px 4px;min-height:44px;text-decoration:underline;text-underline-offset:4px;font-weight:500}
 
 /* ---------- halaman tulis ---------- */
@@ -50,7 +52,7 @@ a{color:inherit}
 .kepala h1{font-size:clamp(34px,6vw,52px)}
 .kepala p{max-width:46ch}
 .meja{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:44px;align-items:start}
-.lembar{position:relative;background:var(--kertas);color:var(--tinta);padding:34px clamp(22px,6vw,58px) 44px;box-shadow:0 2px 0 var(--kertas-tua),0 22px 40px -18px #06231acc;transition:background .35s;font:400 25px/var(--baris) var(--tangan)}
+.lembar{position:relative;background:var(--kertas);color:var(--tinta);padding:34px clamp(22px,6vw,58px) 44px;box-shadow:0 2px 0 var(--kertas-tua),0 20px 34px -18px var(--bayang);transition:background .35s;font:400 25px/var(--baris) var(--tangan)}
 .lembar,.panggung h1,.panggung h1+p{-webkit-text-stroke:.35px currentColor}
 .bergaris{background-image:linear-gradient(transparent calc(100% - 1px),var(--garis) 0);background-size:100% var(--baris)}
 .tanggal{text-align:right;font-size:20px}
@@ -62,12 +64,12 @@ a{color:inherit}
 .paraf input{width:min(240px,62%)}
 .lembar textarea{display:block;width:100%;min-height:calc(var(--baris)*7);margin-top:var(--baris);resize:none;overflow:hidden;background-attachment:local}
 .lembar ::placeholder{color:#1f2f5c;opacity:.58}
-.lembar :focus-visible{outline-color:var(--daun-muda);outline-offset:2px}
+.lembar :focus-visible{outline-color:var(--utama);outline-offset:2px}
 .hitung{margin-top:12px;text-align:right;font-size:17px}
 .ide{margin-top:6px}
 .ide div{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
-.ide button{border:1.5px solid #fffdf6aa;border-radius:99px;background:none;padding:8px 18px;min-height:44px}
-.ide button:hover{background:#fffdf622}
+.ide button{border:1.5px solid #8a1f4799;border-radius:99px;background:#fffdf655;padding:8px 18px;min-height:44px}
+.ide button:hover{background:var(--melati)}
 
 fieldset{border:0;padding:0;margin-bottom:28px;min-width:0}
 legend{padding:0;font-weight:700;font-size:21px;margin-bottom:10px}
@@ -77,21 +79,23 @@ legend{padding:0;font-weight:700;font-size:21px;margin-bottom:10px}
 .warna span{display:block;height:58px;margin-bottom:5px;background:var(--kertas);clip-path:polygon(0 0,78% 0,100% 28%,100% 100%,0 100%)}
 .warna label::after{content:"";display:block;width:26px;height:3px;margin:3px auto 0;border-radius:2px}
 .warna label:has(:checked){font-weight:700}
-.warna label:has(:checked)::after{background:var(--kuning)}
-.warna label:has(:focus-visible),.lagu label:has(:focus-visible){outline:3px solid var(--kuning);outline-offset:3px}
-.lagu>div{display:flex;align-items:center;gap:10px;border-bottom:1px solid #fffdf640}
+.warna label:has(:checked)::after{background:var(--utama)}
+.warna label:has(:focus-visible),.lagu label:has(:focus-visible){outline:3px solid var(--teks);outline-offset:3px}
+.lagu>div{display:flex;align-items:center;gap:10px;border-bottom:1px solid #8a1f4740}
 .lagu label{flex:1;display:flex;align-items:center;gap:13px;min-height:58px;cursor:pointer}
-.lagu i{flex:none;width:22px;height:22px;border:2px solid var(--melati);border-radius:50%}
-.lagu :checked+i{background:radial-gradient(var(--kuning) 45%,transparent 50%)}
+.lagu i{flex:none;width:22px;height:22px;border:2px solid var(--tua);border-radius:50%}
+.lagu :checked+i{background:radial-gradient(var(--utama) 45%,transparent 50%)}
 .lagu :checked~span{font-weight:700}
-.dengar{min-width:88px;min-height:40px;border:1.5px solid #fffdf6aa;border-radius:99px;background:none;font-size:17px}
-.dengar:hover,.dengar[aria-pressed=true]{background:var(--melati);color:var(--daun-tua)}
-.salah{margin-top:12px;padding:10px 14px;background:var(--melati);color:#7c1614;font-weight:500;border-radius:4px}
+.dengar{min-width:88px;min-height:40px;border:1.5px solid #8a1f4799;border-radius:99px;background:#fffdf655;font-size:17px}
+.dengar:hover{background:var(--melati)}
+.dengar[aria-pressed=true]{background:var(--tua);border-color:var(--tua);color:#fff}
+.jalan{display:grid;gap:12px}
+.salah{padding:10px 14px;background:var(--melati);color:#8c1212;font-weight:500;border-radius:4px}
 .kecil{font-size:17px;margin-top:14px}
 
 /* ---------- hasil ---------- */
 .hasil{display:grid;grid-template-columns:minmax(0,430px) minmax(0,400px);gap:56px;justify-content:center;align-items:center}
-.hasil canvas{display:block;width:100%;height:auto;box-shadow:0 26px 44px -20px #06231a}
+.hasil canvas{display:block;width:100%;height:auto;box-shadow:0 24px 38px -20px var(--bayang)}
 .hasil h2{font-size:38px;margin-bottom:10px}
 .aksi{display:grid;gap:12px;margin:22px 0 10px}
 
@@ -101,9 +105,9 @@ legend{padding:0;font-weight:700;font-size:21px;margin-bottom:10px}
 .panggung.pergi{opacity:0}
 .panggung h1{font-size:clamp(38px,9vw,60px);overflow-wrap:anywhere}
 .panggung h1+p{font:400 25px/1.5 var(--tangan);overflow-wrap:anywhere}
-.amplop{position:relative;width:min(86vw,470px);aspect-ratio:1.42;perspective:1200px;filter:drop-shadow(0 24px 24px #06231a99)}
+.amplop{position:relative;width:min(90vw,470px,78vh);aspect-ratio:1.42;perspective:1200px;filter:drop-shadow(0 20px 20px #7a1f4566)}
 .amplop>*{position:absolute;inset:0}
-.lapis,.tutup .dalam{background-color:var(--daun-tua);background-size:38px 38px}
+.lapis,.tutup .dalam{background-color:var(--tua);background-size:38px 38px}
 .lapis{inset:1px!important}
 .isi{inset:6% 5% 8%!important;background:var(--kertas);transition:transform 1s cubic-bezier(.3,.8,.3,1);background-image:linear-gradient(transparent calc(100% - 1px),var(--garis) 0);background-size:100% 22px;filter:brightness(1.05)}
 .muka{background:var(--kertas);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
@@ -148,7 +152,7 @@ legend{padding:0;font-weight:700;font-size:21px;margin-bottom:10px}
 .penutup{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
 .penutup .polos{grid-column:1/-1;justify-self:center}
 .atas{position:fixed;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;gap:10px;padding:12px 14px;pointer-events:none}
-.atas button{pointer-events:auto;min-height:46px;padding:6px 18px;border:0;border-radius:99px;background:var(--daun-tua);color:var(--melati);font-weight:700;box-shadow:0 2px 8px #06231a88}
+.atas button{pointer-events:auto;min-height:46px;padding:6px 18px;border:0;border-radius:99px;background:var(--tua);color:#fff;font-weight:700;box-shadow:0 2px 8px var(--bayang)}
 .atas button:last-child{margin-left:auto}
 #kelopak{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
 .rusak{max-width:520px;margin:0 auto;padding:22vh 24px 40px}
@@ -156,15 +160,45 @@ legend{padding:0;font-weight:700;font-size:21px;margin-bottom:10px}
 .rusak .tombol{margin-top:26px}
 
 @media (max-width:860px){
-  .meja{grid-template-columns:minmax(0,1fr);gap:34px}
-  .hasil{grid-template-columns:minmax(0,430px);gap:30px}
-  .wadah{padding-top:24px}
+  .meja{grid-template-columns:minmax(0,1fr);gap:30px}
+  .hasil{grid-template-columns:minmax(0,430px);gap:24px}
+  .wadah{padding:calc(20px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom))}
 }
-@media (max-width:480px){
-  .kepala svg{width:56px;height:56px}
-  .kepala{gap:12px}
-  .lembar{margin-inline:-6px}
-  .penutup{grid-template-columns:1fr}
+@media (max-width:560px){
+  .meja{display:block}
+  .meja>div{display:contents}
+  .ide{margin-bottom:24px}
+  .kepala{gap:12px;margin-bottom:18px}
+  .kepala svg{width:60px;height:60px}
+  .kepala h1{font-size:35px;line-height:1.25}
+  .kepala p{font-size:18px;line-height:1.35}
+  .lembar{margin-inline:-6px;padding:22px 20px 30px}
+  .ide div{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:2px 16px 8px;scrollbar-width:none}
+  .ide button{flex:none}
+  .warna span{height:46px}
+  fieldset{margin-bottom:24px}
+  /* tombol utama selalu terjangkau jempol */
+  .jalan{position:sticky;bottom:0;z-index:2;grid-template-columns:1.25fr 1fr;gap:10px;margin-inline:-16px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--latar);box-shadow:0 -10px 16px -12px var(--bayang)}
+  .jalan .salah{grid-column:1/-1}
+  .jalan .tombol{padding-inline:6px;font-size:clamp(16.5px,4.9vw,19px)}
+  html{scroll-padding-bottom:110px}
+  .hasil canvas{width:min(100%,42vh);min-width:270px;margin:0 auto}
+  .hasil h2{font-size:32px;text-align:center}
+  #saran{text-align:center}
+  .aksi{grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .aksi .tombol{grid-column:1/-1}
+  .aksi .separuh{grid-column:auto;font-size:18px;padding-inline:8px;line-height:1.2}
+  .panggung{gap:30px;padding:70px 16px 48px}
+  .atas{position:absolute;padding-top:calc(12px + env(safe-area-inset-top))}
+  .terbuka{padding:calc(88px + env(safe-area-inset-top)) 10px calc(28px + env(safe-area-inset-bottom))}
+  .terbuka .lembar{margin-inline:0;padding:26px 20px 34px}
+  .penutup{gap:10px;margin-top:20px}
+  .penutup .tombol{padding-inline:8px;font-size:19px}
+}
+@media (max-height:520px) and (orientation:landscape){
+  .panggung{gap:14px;padding:16px}
+  .panggung h1{font-size:30px}.panggung h1+p{font-size:20px}
+  .amplop{width:min(60vw,74vh)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -173,15 +207,15 @@ legend{padding:0;font-weight:700;font-size:21px;margin-bottom:10px}
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="melati" viewBox="-50 -50 100 100">
-    <g fill="#fffdf6" stroke="#cfd9c4" stroke-width="1">
+    <g fill="#fffdf6" stroke="#e0a9b8" stroke-width="1">
       <path id="kp" d="M0 2C-13-9-16-29 0-46 16-29 13-9 0 2Z"/>
       <use href="#kp" transform="rotate(60)"/><use href="#kp" transform="rotate(120)"/><use href="#kp" transform="rotate(180)"/><use href="#kp" transform="rotate(240)"/><use href="#kp" transform="rotate(300)"/>
     </g>
     <circle r="6" fill="#e9b23c"/>
   </symbol>
   <symbol id="tangkai" viewBox="0 0 120 120">
-    <path d="M18 44C46 40 78 48 104 78" fill="none" stroke="#123f32" stroke-width="3"/>
-    <g fill="#2f7a62"><path d="M62 46c8-22 26-28 42-26-4 18-18 30-42 26Z"/><path d="M50 46c-2 22 8 36 24 42 6-18-4-36-24-42Z"/><path d="M88 62c12-10 24-8 32-2-8 10-20 12-32 2Z"/></g>
+    <path d="M18 44C46 40 78 48 104 78" fill="none" stroke="#8a1f47" stroke-width="3"/>
+    <g fill="#c2557d"><path d="M62 46c8-22 26-28 42-26-4 18-18 30-42 26Z"/><path d="M50 46c-2 22 8 36 24 42 6-18-4-36-24-42Z"/><path d="M88 62c12-10 24-8 32-2-8 10-20 12-32 2Z"/></g>
     <use href="#melati" x="-4" y="6" width="66" height="66"/><use href="#melati" x="76" y="58" width="38" height="38"/>
   </symbol>
   <symbol id="lilin" viewBox="-50 -50 100 100">
@@ -213,9 +247,11 @@ legend{padding:0;font-weight:700;font-size:21px;margin-bottom:10px}
     <div>
       <fieldset class="warna-pilih"><legend>Warna kertas</legend><div class="warna" id="warna"></div></fieldset>
       <fieldset class="lagu" id="lagu"><legend>Lagu saat surat dibuka</legend></fieldset>
-      <button class="tombol utama">Buat barcode</button>
-      <p class="salah" id="salah" role="alert" hidden></p>
-      <button type="button" class="tombol" id="lihat" style="margin-top:12px">Lihat seperti Ibu</button>
+      <div class="jalan">
+        <p class="salah" id="salah" role="alert" hidden></p>
+        <button class="tombol utama">Buat barcode</button>
+        <button type="button" class="tombol" id="lihat">Lihat seperti Ibu</button>
+      </div>
       <p class="kecil">Isi surat tersimpan di dalam barcode, bukan di internet. Siapa pun yang memegang barcodenya bisa membaca suratnya.</p>
     </div>
   </form>
@@ -231,8 +267,8 @@ legend{padding:0;font-weight:700;font-size:21px;margin-bottom:10px}
       <div class="aksi">
         <button class="tombol utama" id="unduh">Unduh kartu barcode</button>
         <a class="tombol" id="wa" target="_blank" rel="noopener">Kirim link lewat WhatsApp</a>
-        <button class="tombol" id="salin">Salin link surat</button>
-        <button class="tombol" id="coba">Coba buka suratnya</button>
+        <button class="tombol separuh" id="salin">Salin link surat</button>
+        <button class="tombol separuh" id="coba">Coba buka suratnya</button>
       </div>
       <button class="polos" data-ke="tulis">Ubah surat</button>
       <button class="polos" id="baru" style="margin-left:18px">Tulis surat baru</button>
@@ -548,7 +584,7 @@ const Musik=(()=>{
 /* ==================================================================
    4. APLIKASI
    ================================================================== */
-const $=id=>document.getElementById(id), KERTAS=['Krem','Mawar','Pandan','Langit'], WARNA=['#f6e9cc','#f8dcd9','#dcebcb','#d8e7f1'];
+const $=id=>document.getElementById(id), KERTAS=['Krem','Mawar','Pandan','Langit'], WARNA=['#f6e9cc','#fde8ea','#dcebcb','#d8e7f1'];
 const IDE={
   'Terima kasih':'Bu, terima kasih untuk semua yang Ibu lakukan, termasuk hal-hal kecil yang dulu tidak pernah aku sadari. ',
   'Rindu':'Bu, akhir-akhir ini aku sering ingat rumah. Aku rindu suara Ibu dan masakan Ibu. ',
@@ -611,11 +647,11 @@ async function buatHasil(s){
 
 
 const KELOPAK=new Path2D('M0 2C-13-9-16-29 0-46 16-29 13-9 0 2Z');
-function bunga(c,x,y,s,r=0){ c.save(); c.translate(x,y); c.scale(s,s); c.rotate(r); c.fillStyle='#fffdf6'; c.strokeStyle='#c4d1b8'; c.lineWidth=1; for(let i=0;i<6;i++){ c.fill(KELOPAK); c.stroke(KELOPAK); c.rotate(Math.PI/3); } c.fillStyle='#e9b23c'; c.beginPath(); c.arc(0,0,6,0,7); c.fill(); c.restore(); }
-function daun(c,x,y,s,r){ c.save(); c.translate(x,y); c.rotate(r); c.scale(s,s); c.fillStyle='#2f7a62'; c.beginPath(); c.moveTo(0,0); c.bezierCurveTo(-26,-24,-22,-66,0,-92); c.bezierCurveTo(22,-66,26,-24,0,0); c.fill(); c.strokeStyle='#1d5a48'; c.lineWidth=2; c.beginPath(); c.moveTo(0,0); c.lineTo(0,-78); c.stroke(); c.restore(); }
+function bunga(c,x,y,s,r=0){ c.save(); c.translate(x,y); c.scale(s,s); c.rotate(r); c.fillStyle='#fffdf6'; c.strokeStyle='#e0a9b8'; c.lineWidth=1; for(let i=0;i<6;i++){ c.fill(KELOPAK); c.stroke(KELOPAK); c.rotate(Math.PI/3); } c.fillStyle='#e9b23c'; c.beginPath(); c.arc(0,0,6,0,7); c.fill(); c.restore(); }
+function daun(c,x,y,s,r){ c.save(); c.translate(x,y); c.rotate(r); c.scale(s,s); c.fillStyle='#c2557d'; c.beginPath(); c.moveTo(0,0); c.bezierCurveTo(-26,-24,-22,-66,0,-92); c.bezierCurveTo(22,-66,26,-24,0,0); c.fill(); c.strokeStyle='#8a1f47'; c.lineWidth=2; c.beginPath(); c.moveTo(0,0); c.lineTo(0,-78); c.stroke(); c.restore(); }
 function gambarKartu(){
   const k=$('kartu'), c=k.getContext('2d'), {surat:s,qr}=kini, W=1080,H=1350, B=54;
-  c.fillStyle='#123f32'; c.fillRect(0,0,W,H);
+  c.fillStyle='#8a1f47'; c.fillRect(0,0,W,H);
   c.strokeStyle='#e9b23c'; c.lineWidth=2; const u=54;                       // bingkai kawung
   for(let y=0;y<H+u;y+=u) for(let x=0;x<W+u;x+=u) if(x<B||x>=W-B||y<B||y>=H-B){ const t=((x+y)/u)%2?-1:1; c.beginPath(); c.ellipse(x+u/2,y+u/2,12.5,32,t*Math.PI/4,0,7); c.stroke(); }
   c.fillStyle=WARNA[s.kertas]; c.fillRect(B,B,W-2*B,H-2*B);
@@ -628,7 +664,7 @@ function gambarKartu(){
   c.moveTo(X,Y);
   for(const [dx,dy,x0,y0] of [[1,0,X,Y],[0,1,X+sisi,Y],[-1,0,X+sisi,Y+sisi],[0,-1,X,Y+sisi]]) for(let i=0;i<26;i+=2){ const a=x0+dx*(i+1.5)*lub, b=y0+dy*(i+1.5)*lub, sd=Math.atan2(-dy,-dx); c.lineTo(a-dx*lub*.34,b-dy*lub*.34); c.arc(a,b,lub*.34,sd,sd+Math.PI,true); }
   c.closePath(); c.fill(); c.restore();
-  const ox=Math.round((W-q)/2), oy=Math.round(Y+(sisi-q)/2); c.fillStyle='#0d3328';
+  const ox=Math.round((W-q)/2), oy=Math.round(Y+(sisi-q)/2); c.fillStyle='#4a0d24';
   for(let y=0;y<qr.n;y++) for(let x=0;x<qr.n;x++) if(qr.M[y][x]) c.fillRect(ox+x*px,oy+y*px,px,px);
   // setangkai melati, di luar area barcode
   daun(c,118,1070,1.15,-.5); daun(c,150,1090,1.1,2.2); daun(c,110,1080,1,-1.9); bunga(c,124,1068,1.25,.2); bunga(c,212,1128,.8,.5);
@@ -677,7 +713,7 @@ const Kelopak=(()=>{
   const satu=y=>({x:Math.random()*W,y,s:.2+Math.random()*.22,v:20+Math.random()*26,r:Math.random()*6,w:(Math.random()-.5)*1.1,f:Math.random()*6,utuh:Math.random()<.4});
   const bingkai=t=>{ id=requestAnimationFrame(bingkai); const dt=Math.min(.05,(t-(lalu||t))/1000); lalu=t; umur+=dt; c.clearRect(0,0,W,H);
     for(const p of b){ p.y+=p.v*dt; p.f+=dt; p.x+=Math.sin(p.f)*14*dt; p.r+=p.w*dt; if(p.y>H+30){ if(umur>12&&b.length>6){ p.hilang=true; continue; } Object.assign(p,satu(-30)); }
-      if(p.utuh) bunga(c,p.x,p.y,p.s,p.r); else { c.save(); c.translate(p.x,p.y); c.rotate(p.r); c.scale(p.s*(.45+.55*Math.abs(Math.cos(p.f*1.3))),p.s); c.fillStyle='#fffdf6'; c.strokeStyle='#c4d1b8'; c.fill(KELOPAK); c.stroke(KELOPAK); c.restore(); } }
+      if(p.utuh) bunga(c,p.x,p.y,p.s,p.r); else { c.save(); c.translate(p.x,p.y); c.rotate(p.r); c.scale(p.s*(.45+.55*Math.abs(Math.cos(p.f*1.3))),p.s); c.fillStyle='#fffdf6'; c.strokeStyle='#e0a9b8'; c.fill(KELOPAK); c.stroke(KELOPAK); c.restore(); } }
     b=b.filter(p=>!p.hilang); };   // setelah 12 detik tinggal beberapa, supaya surat nyaman dibaca
   addEventListener('resize',()=>{ if(id) ukur(); });
   return { mulai(){ if(tenang||id) return; ukur(); lalu=0; umur=0; b=Array.from({length:Math.min(26,12+W/70|0)},()=>satu(-Math.random()*H)); id=requestAnimationFrame(bingkai); }, stop(){ cancelAnimationFrame(id); id=0; c.clearRect(0,0,k.width,k.height); } };
