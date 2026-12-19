@@ -1,0 +1,13 @@
+{
+  // Pasang: cd server && wrangler deploy
+  "name": "surat-untuk-ibu",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  // Hanya jalur api ini yang ditangani Worker. Halaman lain di yukmain.id tetap dari GitHub Pages.
+  "routes": [{ "pattern": "yukmain.id/surat-untuk-ibu/api/*", "zone_name": "yukmain.id" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "surat-untuk-ibu", "database_id": "97ea4863-5661-4e8c-99ed-b974d4a91903" }],
+  "triggers": { "crons": ["0 19 * * *"] },     // 02.00 WIB: hapus ruang yang lebih dari 30 hari
+  "observability": { "enabled": true }
+}

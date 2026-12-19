@@ -1,7 +1,12 @@
 # Surat untuk Ibu
 
-Tulis surat, jadikan barcode (QR), lalu Ibu membukanya lewat amplop bersegel dengan iringan lagu.
+https://yukmain.id/surat-untuk-ibu/
 
-Seluruh aplikasi ada di satu file, `index.html`. Isi surat tersimpan di dalam barcode, tidak ada database.
+Satu barcode di layar depan. Semua orang men-scan, menulis surat untuk ibunya selama 5 menit, lalu amplopnya dibuka satu per satu dengan iringan lagu Bunda.
 
-**Penting:** setelah ada barcode yang dibagikan, jangan ubah teks `LATIH`, tabel `STR`, atau fungsi `model()` di `index.html`, dan jangan pindahkan alamat aplikasinya. Barcode lama tidak akan bisa dibuka lagi.
+- `index.html`: seluruh tampilan (HP mahasiswa, layar depan, dan surat pribadi lewat barcode).
+- `server/`: penyimpan surat, Cloudflare Worker + D1 di `yukmain.id/surat-untuk-ibu/api/`. Pasang dengan `cd server && wrangler deploy`.
+
+Halaman diterbitkan oleh repo `tretanjamal/yukmain` (workflow "Terbitkan Yuk Main"). Surat di server terhapus otomatis setelah 30 hari.
+
+**Penting:** barcode surat pribadi menyimpan isi surat di dalamnya. Setelah dibagikan, jangan ubah teks `LATIH`, tabel `STR`, atau fungsi `model()` di `index.html`, dan jangan pindahkan alamat aplikasinya.
