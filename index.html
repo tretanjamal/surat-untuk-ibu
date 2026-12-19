@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1d5a48">
+<title>Surat untuk Ibu</title>
+<meta name="description" content="Ada surat untukmu. Buka segelnya untuk membaca.">
+<meta property="og:title" content="Surat untuk Ibu">
+<meta property="og:description" content="Ada surat untukmu. Buka segelnya untuk membaca.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect y='5' width='32' height='23' rx='2' fill='%23f6e9cc'/%3E%3Cpath d='M0 6l16 13L32 6' fill='none' stroke='%231d5a48' stroke-width='2'/%3E%3Ccircle cx='16' cy='18' r='6' fill='%23a3221f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Bad+Script&display=swap">
+<style>
+:root{
+  --daun:#1d5a48; --daun-tua:#123f32; --daun-muda:#2f7a62;
+  --melati:#fffdf6; --kuning:#e9b23c; --segel:#a3221f; --segel-tua:#7c1614;
+  --tinta:#1f2f5c; --kertas:#f6e9cc; --kertas-tua:#e6d3a8; --garis:#1f2f5c22;
+  --tangan:"Bad Script","Segoe Script","Bradley Hand",cursive;
+  --ui:"Alegreya Sans","Segoe UI",system-ui,sans-serif;
+  --baris:42px;
+}
+[data-kertas="1"]{--kertas:#f8dcd9;--kertas-tua:#e9bcb8}
+[data-kertas="2"]{--kertas:#dcebcb;--kertas-tua:#bdd3a4}
+[data-kertas="3"]{--kertas:#d8e7f1;--kertas-tua:#b4cddd}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{background:var(--daun);-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh;color:var(--melati);font:400 19px/1.5 var(--ui);overflow-x:hidden}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--kuning);outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+h1,h2{font-family:var(--tangan);font-weight:400;line-height:1.35;text-wrap:balance}
+a{color:inherit}
+
+/* ---------- tombol ---------- */
+.tombol{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;padding:10px 22px;border:2px solid var(--melati);border-radius:6px;background:none;font-weight:700;font-size:20px;text-decoration:none;text-align:center;transition:background .2s,color .2s}
+.tombol:hover{background:var(--melati);color:var(--daun-tua)}
+.tombol.utama{background:var(--segel);border-color:var(--segel)}
+.tombol.utama:hover{background:var(--segel-tua);border-color:var(--segel-tua);color:var(--melati)}
+.polos{background:none;border:0;padding:10px 4px;min-height:44px;text-decoration:underline;text-underline-offset:4px;font-weight:500}
+
+/* ---------- halaman tulis ---------- */
+.wadah{width:min(1080px,100%);margin:0 auto;padding:34px 20px 60px}
+.kepala{display:flex;align-items:center;gap:18px;margin-bottom:26px}
+.kepala svg{width:74px;height:74px;flex:none}
+.kepala h1{font-size:clamp(34px,6vw,52px)}
+.kepala p{max-width:46ch}
+.meja{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:44px;align-items:start}
+.lembar{position:relative;background:var(--kertas);color:var(--tinta);padding:34px clamp(22px,6vw,58px) 44px;box-shadow:0 2px 0 var(--kertas-tua),0 22px 40px -18px #06231acc;transition:background .35s;font:400 25px/var(--baris) var(--tangan)}
+.lembar,.panggung h1,.panggung h1+p{-webkit-text-stroke:.35px currentColor}
+.bergaris{background-image:linear-gradient(transparent calc(100% - 1px),var(--garis) 0);background-size:100% var(--baris)}
+.tanggal{text-align:right;font-size:20px}
+.sapa,.paraf{display:flex;align-items:baseline;gap:10px}
+.paraf{justify-content:flex-end;margin-top:var(--baris)}
+.lembar input,.lembar textarea{border:0;background-color:transparent;font:inherit;color:inherit;padding:0;border-radius:0}
+.lembar input{height:var(--baris);border-bottom:2px dotted #1f2f5c88;min-width:0}
+.sapa input{flex:1}
+.paraf input{width:min(240px,62%)}
+.lembar textarea{display:block;width:100%;min-height:calc(var(--baris)*7);margin-top:var(--baris);resize:none;overflow:hidden;background-attachment:local}
+.lembar ::placeholder{color:#1f2f5c;opacity:.58}
+.lembar :focus-visible{outline-color:var(--daun-muda);outline-offset:2px}
+.hitung{margin-top:12px;text-align:right;font-size:17px}
+.ide{margin-top:6px}
+.ide div{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.ide button{border:1.5px solid #fffdf6aa;border-radius:99px;background:none;padding:8px 18px;min-height:44px}
+.ide button:hover{background:#fffdf622}
+
+fieldset{border:0;padding:0;margin-bottom:28px;min-width:0}
+legend{padding:0;font-weight:700;font-size:21px;margin-bottom:10px}
+.warna{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.warna label{cursor:pointer;text-align:center;font-size:17px}
+.warna input,.lagu input{position:absolute;opacity:0;width:1px;height:1px}
+.warna span{display:block;height:58px;margin-bottom:5px;background:var(--kertas);clip-path:polygon(0 0,78% 0,100% 28%,100% 100%,0 100%)}
+.warna label::after{content:"";display:block;width:26px;height:3px;margin:3px auto 0;border-radius:2px}
+.warna label:has(:checked){font-weight:700}
+.warna label:has(:checked)::after{background:var(--kuning)}
+.warna label:has(:focus-visible),.lagu label:has(:focus-visible){outline:3px solid var(--kuning);outline-offset:3px}
+.lagu>div{display:flex;align-items:center;gap:10px;border-bottom:1px solid #fffdf640}
+.lagu label{flex:1;display:flex;align-items:center;gap:13px;min-height:58px;cursor:pointer}
+.lagu i{flex:none;width:22px;height:22px;border:2px solid var(--melati);border-radius:50%}
+.lagu :checked+i{background:radial-gradient(var(--kuning) 45%,transparent 50%)}
+.lagu :checked~span{font-weight:700}
+.dengar{min-width:88px;min-height:40px;border:1.5px solid #fffdf6aa;border-radius:99px;background:none;font-size:17px}
+.dengar:hover,.dengar[aria-pressed=true]{background:var(--melati);color:var(--daun-tua)}
+.salah{margin-top:12px;padding:10px 14px;background:var(--melati);color:#7c1614;font-weight:500;border-radius:4px}
+.kecil{font-size:17px;margin-top:14px}
+
+/* ---------- hasil ---------- */
+.hasil{display:grid;grid-template-columns:minmax(0,430px) minmax(0,400px);gap:56px;justify-content:center;align-items:center}
+.hasil canvas{display:block;width:100%;height:auto;box-shadow:0 26px 44px -20px #06231a}
+.hasil h2{font-size:38px;margin-bottom:10px}
+.aksi{display:grid;gap:12px;margin:22px 0 10px}
+.pasang{background:var(--kertas);color:var(--tinta);padding:30px clamp(20px,5vw,38px);max-width:640px;margin:0 auto}
+.pasang h2{font-size:32px;margin-bottom:8px}
+.pasang ol{padding-left:24px;margin:14px 0 20px}
+.pasang li{margin-bottom:8px;padding-left:4px}
+.pasang label{font-weight:700;display:block;margin-bottom:6px}
+.pasang input{width:100%;height:54px;border:2px solid var(--tinta);border-radius:6px;background:#fff;padding:0 14px}
+.pasang .tombol{margin-top:14px;color:var(--melati)}
+.pasang .polos{display:block;margin:8px auto 0}
+
+/* ---------- amplop ---------- */
+#baca{min-height:100vh;min-height:100dvh;position:relative;overflow:hidden}
+.panggung{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:84px 20px 40px;text-align:center;transition:opacity .6s}
+.panggung.pergi{opacity:0}
+.panggung h1{font-size:clamp(38px,9vw,60px);overflow-wrap:anywhere}
+.panggung h1+p{font:400 25px/1.5 var(--tangan);overflow-wrap:anywhere}
+.amplop{position:relative;width:min(86vw,470px);aspect-ratio:1.42;perspective:1200px;filter:drop-shadow(0 24px 24px #06231a99)}
+.amplop>*{position:absolute;inset:0}
+.lapis,.tutup .dalam{background-color:var(--daun-tua);background-size:38px 38px}
+.lapis{inset:1px!important}
+.isi{inset:6% 5% 8%!important;background:var(--kertas);transition:transform 1s cubic-bezier(.3,.8,.3,1);background-image:linear-gradient(transparent calc(100% - 1px),var(--garis) 0);background-size:100% 22px;filter:brightness(1.05)}
+.muka{background:var(--kertas);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.muka::before,.muka::after{content:"";position:absolute;inset:0}
+.muka::before{background:var(--kertas-tua);clip-path:polygon(0 100%,46% 49.5%,50% 48%,54% 49.5%,100% 100%)}
+.muka::after{background:var(--kertas);filter:brightness(1.03);clip-path:polygon(0 100.5%,46.5% 51%,50% 49.5%,53.5% 51%,100% 100.5%)}
+.tutup{height:62%;transform-origin:top;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.5,0,.3,1)}
+.tutup div{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;clip-path:polygon(0 0,100% 0,53% 96%,50% 100%,47% 96%)}
+.tutup .luar{background:linear-gradient(var(--kertas),var(--kertas-tua) 130%)}
+.tutup .dalam{transform:rotateX(180deg);clip-path:polygon(0 100%,100% 100%,53% 4%,50% 0,47% 4%)}
+.segel{inset:auto!important;left:50%!important;top:62%!important;width:27%;aspect-ratio:1;transform:translate(-50%,-50%);border:0;background:none;padding:0;border-radius:50%}
+.segel svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .55s cubic-bezier(.3,.1,.6,1),opacity .55s;filter:drop-shadow(0 3px 3px #0005)}
+.segel svg:first-child{clip-path:polygon(0 0,54% 0,44% 24%,57% 43%,45% 64%,53% 100%,0 100%)}
+.segel svg:last-child{clip-path:polygon(100% 0,52.5% 0,42.5% 24%,55.5% 43%,43.5% 64%,51.5% 100%,100% 100%)}
+.ajak{font-size:22px;font-weight:500}
+.pecah .segel svg:first-child{transform:translate(-46%,70%) rotate(-38deg);opacity:0}
+.pecah .segel svg:last-child{transform:translate(46%,80%) rotate(34deg);opacity:0}
+.pecah .segel{pointer-events:none}
+.pecah+.ajak{visibility:hidden}
+.panggung>div:first-child{transition:opacity .4s}
+.panggung:has(.buka)>div:first-child{opacity:0}
+.buka .tutup{transform:rotateX(180deg)}
+.naik .tutup{z-index:0}
+.naik .lapis{z-index:1}.naik .isi{z-index:2;transform:translateY(-39%)}.naik .muka{z-index:3}
+@media (prefers-reduced-motion:no-preference){
+  .segel{animation:ajak 2.6s ease-in-out 1.2s infinite}
+  .pecah .segel{animation:none}
+  .tulisan span{opacity:0;animation:tinta .6s ease-out forwards}
+  .selesai .tulisan span{animation:none;opacity:1}
+}
+@keyframes ajak{0%,30%,100%{transform:translate(-50%,-50%) scale(1)}15%{transform:translate(-50%,-50%) scale(1.07)}}
+@keyframes tinta{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:none}}
+
+/* ---------- surat terbuka ---------- */
+.terbuka{width:min(720px,100%);margin:0 auto;padding:84px 16px 60px;animation:datang .7s ease-out}
+@keyframes datang{from{opacity:0;transform:translateY(60px)}}
+.terbuka .lembar{font-size:clamp(25px,4.4vw,28px);padding-top:30px;min-height:60vh}
+.terbuka .sapa,.terbuka .paraf{display:block;overflow-wrap:anywhere}
+.terbuka .paraf{text-align:right}
+.tulisan{margin-top:var(--baris);white-space:pre-wrap;overflow-wrap:anywhere;min-height:calc(var(--baris)*3)}
+.tangkai{position:absolute;width:120px;height:120px;left:-12px;top:-34px;pointer-events:none}
+.penutup{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.penutup .polos{grid-column:1/-1;justify-self:center}
+.atas{position:fixed;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;gap:10px;padding:12px 14px;pointer-events:none}
+.atas button{pointer-events:auto;min-height:46px;padding:6px 18px;border:0;border-radius:99px;background:var(--daun-tua);color:var(--melati);font-weight:700;box-shadow:0 2px 8px #06231a88}
+.atas button:last-child{margin-left:auto}
+#kelopak{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+.rusak{max-width:520px;margin:0 auto;padding:22vh 24px 40px}
+.rusak h1{font-size:38px;margin-bottom:12px}
+.rusak .tombol{margin-top:26px}
+
+@media (max-width:860px){
+  .meja{grid-template-columns:minmax(0,1fr);gap:34px}
+  .hasil{grid-template-columns:minmax(0,430px);gap:30px}
+  .wadah{padding-top:24px}
+}
+@media (max-width:480px){
+  .kepala svg{width:56px;height:56px}
+  .kepala{gap:12px}
+  .lembar{margin-inline:-6px}
+  .penutup{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="melati" viewBox="-50 -50 100 100">
+    <g fill="#fffdf6" stroke="#cfd9c4" stroke-width="1">
+      <path id="kp" d="M0 2C-13-9-16-29 0-46 16-29 13-9 0 2Z"/>
+      <use href="#kp" transform="rotate(60)"/><use href="#kp" transform="rotate(120)"/><use href="#kp" transform="rotate(180)"/><use href="#kp" transform="rotate(240)"/><use href="#kp" transform="rotate(300)"/>
+    </g>
+    <circle r="6" fill="#e9b23c"/>
+  </symbol>
+  <symbol id="tangkai" viewBox="0 0 120 120">
+    <path d="M18 44C46 40 78 48 104 78" fill="none" stroke="#123f32" stroke-width="3"/>
+    <g fill="#2f7a62"><path d="M62 46c8-22 26-28 42-26-4 18-18 30-42 26Z"/><path d="M50 46c-2 22 8 36 24 42 6-18-4-36-24-42Z"/><path d="M88 62c12-10 24-8 32-2-8 10-20 12-32 2Z"/></g>
+    <use href="#melati" x="-4" y="6" width="66" height="66"/><use href="#melati" x="76" y="58" width="38" height="38"/>
+  </symbol>
+  <symbol id="lilin" viewBox="-50 -50 100 100">
+    <path d="M4-47C17-49 24-40 33-35 44-29 47-18 46-6 45 4 50 13 43 24 37 34 27 36 18 42 8 49-4 46-14 44-26 42-33 36-39 27-46 17-44 8-47-3-49-16-42-25-34-33-25-41-10-44 4-47Z" fill="#a3221f"/>
+    <circle r="34" fill="#8d1a18"/><circle r="34" fill="none" stroke="#c94a43" stroke-width="1.6"/>
+    <g fill="#c03a34"><path id="ks" transform="scale(.62)" d="M0 2C-13-9-16-29 0-46 16-29 13-9 0 2Z"/><use href="#ks" transform="rotate(60)"/><use href="#ks" transform="rotate(120)"/><use href="#ks" transform="rotate(180)"/><use href="#ks" transform="rotate(240)"/><use href="#ks" transform="rotate(300)"/></g>
+    <circle r="4.5" fill="#8d1a18"/>
+    <path d="M-36-22C-28-34-16-39-4-40" fill="none" stroke="#e58a80" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  </symbol>
+</svg>
+
+<!-- ================= TULIS ================= -->
+<main id="tulis" class="wadah" hidden>
+  <header class="kepala">
+    <svg aria-hidden="true"><use href="#melati"/></svg>
+    <div><h1>Surat untuk Ibu</h1><p>Tulis suratnya di sini, lalu jadikan barcode. Saat Ibu membukanya, lagunya ikut mengalun.</p></div>
+  </header>
+  <form class="meja" id="formulir" novalidate>
+    <div>
+      <div class="lembar">
+        <p class="tanggal" id="tglTulis"></p>
+        <div class="sapa"><label for="ibu">Untuk</label><input id="ibu" maxlength="40" placeholder="Ibu Siti" autocomplete="off"></div>
+        <textarea id="isi" class="bergaris" maxlength="1200" aria-label="Isi surat" placeholder="Bu, ada yang ingin aku sampaikan…"></textarea>
+        <div class="paraf"><label for="dari">Dari</label><input id="dari" maxlength="40" placeholder="Andi" autocomplete="off"></div>
+      </div>
+      <p class="hitung" id="hitung"></p>
+      <div class="ide"><p>Bingung mulai dari mana? Pilih kalimat pembuka:</p><div id="ide"></div></div>
+    </div>
+    <div>
+      <fieldset class="warna-pilih"><legend>Warna kertas</legend><div class="warna" id="warna"></div></fieldset>
+      <fieldset class="lagu" id="lagu"><legend>Lagu saat surat dibuka</legend></fieldset>
+      <button class="tombol utama">Buat barcode</button>
+      <p class="salah" id="salah" role="alert" hidden></p>
+      <button type="button" class="tombol" id="lihat" style="margin-top:12px">Lihat seperti Ibu</button>
+      <p class="kecil">Isi surat tersimpan di dalam barcode, bukan di internet. Siapa pun yang memegang barcodenya bisa membaca suratnya.</p>
+    </div>
+  </form>
+</main>
+
+<!-- ================= HASIL ================= -->
+<main id="hasil" class="wadah" hidden>
+  <section class="pasang" id="pasang" hidden>
+    <h2>Satu langkah lagi</h2>
+    <p>File ini masih ada di perangkatmu, jadi HP Ibu belum bisa membukanya. Online-kan dulu, cukup sekali:</p>
+    <ol>
+      <li>Buka <a href="https://app.netlify.com/drop" target="_blank" rel="noopener">app.netlify.com/drop</a> dan masuk dengan akun gratis.</li>
+      <li>Seret folder yang berisi <b>index.html</b> ke halaman itu.</li>
+      <li>Salin alamat yang muncul, lalu tempel di bawah.</li>
+    </ol>
+    <form id="formAlamat" novalidate>
+      <label for="alamat">Alamat online aplikasi ini</label>
+      <input id="alamat" inputmode="url" placeholder="https://surat-ibu.netlify.app" autocomplete="off">
+      <p class="salah" id="salahAlamat" role="alert" hidden></p>
+      <button class="tombol utama">Pakai alamat ini</button>
+    </form>
+    <button class="polos" data-ke="tulis">Kembali ke surat</button>
+  </section>
+  <section class="hasil" id="jadi" hidden>
+    <canvas id="kartu" width="1080" height="1350" role="img"></canvas>
+    <div>
+      <h2 tabindex="-1">Barcode suratmu sudah jadi</h2>
+      <p id="saran"></p>
+      <div class="aksi">
+        <button class="tombol utama" id="unduh">Unduh kartu barcode</button>
+        <a class="tombol" id="wa" target="_blank" rel="noopener">Kirim link lewat WhatsApp</a>
+        <button class="tombol" id="salin">Salin link surat</button>
+        <button class="tombol" id="coba">Coba buka suratnya</button>
+      </div>
+      <p class="kecil" id="pakaiAlamat" hidden></p>
+      <button class="polos" data-ke="tulis">Ubah surat</button>
+      <button class="polos" id="baru" style="margin-left:18px">Tulis surat baru</button>
+    </div>
+  </section>
+</main>
+
+<!-- ================= BACA ================= -->
+<main id="baca" hidden>
+  <div class="atas"><button id="keluar" hidden>Kembali</button><button id="bunyi" hidden>Matikan lagu</button></div>
+  <section class="panggung" id="panggung">
+    <div><h1 id="bIbu"></h1><p id="bDari"></p></div>
+    <div class="amplop" id="amplop">
+      <div class="lapis"></div><div class="isi"></div><div class="muka"></div>
+      <div class="tutup"><div class="luar"></div><div class="dalam"></div></div>
+      <button class="segel" id="segel" aria-label="Buka segel surat"><svg aria-hidden="true"><use href="#lilin"/></svg><svg aria-hidden="true"><use href="#lilin"/></svg></button>
+    </div>
+    <p class="ajak">Ketuk segelnya untuk membuka surat</p>
+  </section>
+  <section class="terbuka" id="terbuka" hidden>
+    <article class="lembar" id="lembar" tabindex="-1">
+      <svg class="tangkai" aria-hidden="true"><use href="#tangkai"/></svg>
+      <p class="tanggal" id="sTgl"></p>
+      <p class="sapa" id="sIbu"></p>
+      <p class="tulisan bergaris" id="sIsi"></p>
+      <p class="paraf" id="sDari"></p>
+    </article>
+    <div class="penutup">
+      <button class="tombol" id="lagi">Baca lagi</button>
+      <button class="tombol" id="bunyi2">Matikan lagu</button>
+      <button class="polos" id="balas">Tulis surat balasan</button>
+    </div>
+  </section>
+  <canvas id="kelopak" aria-hidden="true"></canvas>
+</main>
+<main id="rusak" class="rusak" hidden>
+  <h1>Surat ini belum bisa dibuka</h1>
+  <p>Alamat suratnya terpotong atau berubah. Coba scan ulang barcodenya, atau minta pengirim mengirim linknya sekali lagi.</p>
+  <button class="tombol" id="rusakTulis">Tulis surat sendiri</button>
+</main>
+
+<script>
+/*INTI-MULAI*/
+/* ==================================================================
+   1. PENYIMPAN SURAT  (teks <-> kode pendek huruf besar + angka)
+   Surat dipadatkan dengan model bahasa kecil yang "dilatih" memakai
+   teks LATIH di bawah. JANGAN UBAH LATIH, STR, atau model() setelah
+   ada barcode yang disebar: barcode lama tidak akan bisa dibaca lagi.
+   ================================================================== */
+const LATIH = `Ibu Siti\nAndi\nIbu, terima kasih sudah merawat dan membesarkan aku dengan penuh kasih sayang. Maafkan aku kalau selama ini sering membuat Ibu sedih, marah, atau kecewa. Aku belum bisa membalas semua pengorbanan Ibu. Semoga Ibu selalu sehat, bahagia, dan panjang umur. Aku sayang Ibu. ❤️\nMama\nRina\nMa, makasih ya udah jadi mama yang paling hebat buat aku. Maaf kalau aku jarang pulang dan jarang telepon. Aku kangen banget sama masakan mama. Semoga mama sehat selalu ya, jangan lupa istirahat dan jangan terlalu capek. Love you, Ma! 😘🥰\nBunda\nDewi\nBunda tersayang, selamat Hari Ibu! Terima kasih untuk setiap doa yang Bunda panjatkan, untuk setiap pelukan hangat, dan untuk semua yang tidak pernah Bunda ceritakan. Sekarang aku mengerti betapa beratnya menjadi seorang ibu. Doakan anakmu ini supaya bisa menjadi orang yang sukses dan membanggakan keluarga. 🙏😊\nUmi\nAhmad\nAssalamualaikum, Umi. Alhamdulillah kabar saya di sini baik-baik saja. Saya bersyukur kepada Allah karena punya ibu seperti Umi. Semoga Allah selalu melindungi, memberikan kesehatan, dan rezeki yang berkah. Aamiin. 🤲\nEmak\nBudi\nMak, waktu kecil aku sering nakal dan tidak mau mendengarkan. Tapi Emak selalu sabar, selalu ada di samping aku ketika sakit. Setiap pagi Emak bangun lebih dulu untuk menyiapkan sarapan sebelum aku berangkat sekolah. Nanti kalau aku sudah punya uang sendiri, aku ingin mengajak Emak jalan-jalan. Aku nggak akan pernah lupa. Tunggu aku pulang ya, Mak.\nIbu\nAnakmu\nBu, ada yang ingin aku sampaikan. Aku tahu aku jarang bilang ini secara langsung, tapi aku sangat mencintai Ibu. Dari kecil sampai sekarang, tangan Ibu yang selalu menggenggam tanganku. Tidak ada kata yang cukup untuk menggambarkan rasa terima kasihku. Hari ini aku cuma mau bilang: Ibu adalah alasan aku kuat. Dengan cinta, dari anakmu yang selalu merindukanmu. 🌹💐❤️\nPeluk cium untuk Ibu di rumah. Salam untuk Bapak, kakak, adik, dan nenek. `;
+
+const STR = (() => {           // tabel logit bilangan bulat, sama persis di semua browser
+  const t=[1,2,3,6,10,16,27,45,73,120,194,310,488,747,1101,1546,2047,2549,2994,3348,3607,3785,3901,3975,4022,4050,4068,4079,4085,4089,4092,4093,4094];
+  const sq=d=>{ if(d>2047)return 4095; if(d<-2047)return 1; const w=d&127; d=(d>>7)+16; return (t[d]*(128-w)+t[d+1]*w+64)>>7; };
+  const st=new Int16Array(4096); let pi=0;
+  for(let x=-2047;x<=2047;x++){ const v=sq(x); for(let i=pi;i<=v;i++) st[i]=x; pi=v+1; }
+  for(let i=pi;i<4096;i++) st[i]=2047;
+  return {sq,st};
+})();
+
+function model(){
+  const N=7, BIT=18, MASK=(1<<BIT)-1, {sq,st}=STR;
+  const P=[],C=[]; for(let i=0;i<N;i++){ P.push(new Uint16Array(1<<BIT).fill(32768)); C.push(new Uint8Array(1<<BIT)); }
+  const W=new Int32Array(N*256).fill(22000), h=new Uint32Array(N), ix=new Int32Array(N), s=new Int32Array(N);
+  let c0=1, sej=[0,0,0,0,0,0], kata=0, pr=2048;
+  const hitung=()=>{
+    let dot=0; const w0=c0*N;
+    for(let i=0;i<N;i++){
+      const k=Math.imul(h[i]^Math.imul(c0,0x9E3779B1),0x85EBCA6B)>>>0; ix[i]=(k>>>(32-BIT))&MASK;
+      const n=C[i][ix[i]]; s[i]=n? st[P[i][ix[i]]>>4] : 0;
+      dot+=W[w0+i]*s[i];
+    }
+    const d=Math.floor(dot/65536);
+    pr=Math.min(4094,Math.max(1,sq(Math.max(-2047,Math.min(2047,d)))));
+  };
+  const konteks=()=>{
+    let a=0; h[0]=1;
+    for(let i=1;i<6;i++){ a=(Math.imul(a+sej[i-1]+1,0x2F0B4C47)+i*77777)>>>0; h[i]=a; }
+    h[6]=(Math.imul(kata+1,0x3D4D51CB)^Math.imul(sej[0]===32?7:3,0x1B873593))>>>0;
+  };
+  konteks(); hitung();
+  return { p:()=>pr, baru(y){
+    const err=((y<<12)-pr)*10, w0=c0*N;
+    for(let i=0;i<N;i++){
+      W[w0+i]+=(s[i]*err+32768)>>16;
+      const j=ix[i], n=C[i][j], p=P[i][j];
+      P[i][j]=p+Math.trunc(((y?65535:0)-p)/(n+1.6)); if(n<(i<2?60:20)) C[i][j]=n+1;
+    }
+    c0=(c0<<1)|y;
+    if(c0>255){
+      const b=c0&255; c0=1; sej=[b,sej[0],sej[1],sej[2],sej[3],sej[4]];
+      const l=b|32; kata=(l>=97&&l<=122)||b>127 ? Math.imul(kata+l,0x2C9277B5)>>>0 : 0;
+      konteks();
+    }
+    hitung();
+  }};
+}
+function modelSiap(){ const m=model(); for(const b of new TextEncoder().encode(LATIH)) for(let i=7;i>=0;i--) m.baru((b>>i)&1); return m; }
+
+function padatkan(bytes){
+  const m=modelSiap(), out=[]; let a=0, z=0xFFFFFFFF;
+  for(const b of bytes) for(let i=7;i>=0;i--){
+    const y=(b>>i)&1, t=a+Math.floor((z-a)/4096)*m.p();
+    if(y) z=t; else a=t+1;
+    m.baru(y);
+    while(((a^z)>>>24)===0){ out.push(z>>>24); a=(a<<8)>>>0; z=((z<<8)|255)>>>0; }
+  }
+  out.push((a>>>24)+1);
+  return out;
+}
+function uraikan(src){           // berhenti pada byte 0
+  const m=modelSiap(), out=[]; let a=0, z=0xFFFFFFFF, x=0, n=0;
+  for(let i=0;i<4;i++) x=((x<<8)|(src[n++]||0))>>>0;
+  while(out.length<8000){
+    let b=0;
+    for(let i=0;i<8;i++){
+      const t=a+Math.floor((z-a)/4096)*m.p(), y=x<=t?1:0;
+      if(y) z=t; else a=t+1;
+      m.baru(y); b=b*2+y;
+      while(((a^z)>>>24)===0){ a=(a<<8)>>>0; z=((z<<8)|255)>>>0; x=((x<<8)|(src[n++]||0))>>>0; }
+    }
+    if(!b) return out;
+    out.push(b);
+  }
+  throw Error('terlalu panjang');
+}
+
+const A36='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ', PJG=[0,2,4,5,7,8,10,11];
+function ke36(b){
+  let s='';
+  for(let i=0;i<b.length;i+=7){
+    const k=b.slice(i,i+7), n=PJG[k.length]; let r='';
+    for(let j=0;j<n;j++){ let sisa=0; for(let q=0;q<k.length;q++){ const v=sisa*256+k[q]; k[q]=Math.floor(v/36); sisa=v%36; } r=A36[sisa]+r; }
+    s+=r;
+  }
+  return s;
+}
+function dari36(s){
+  const out=[];
+  for(let i=0;i<s.length;i+=11){
+    const g=s.slice(i,i+11), n=PJG.indexOf(g.length); if(n<1) throw Error('panjang');
+    const k=new Array(n).fill(0);
+    for(const c of g){ let v=A36.indexOf(c); if(v<0) throw Error('huruf'); for(let q=n-1;q>=0;q--){ v+=k[q]*36; k[q]=v&255; v>>=8; } if(v) throw Error('luber'); }
+    out.push(...k);
+  }
+  return out;
+}
+const cek=b=>{ let x=1,y=0; for(const v of b){ x=(x+v)%251; y=(y+x)%251; } return [x,y]; };
+const rapikan=t=>t.normalize('NFC').replace(/\r\n?/g,'\n').replace(/\0/g,'');
+const sebaris=t=>rapikan(t).replace(/\s+/g,' ').trim();
+
+// surat = {ibu, dari, isi, kertas:0-3, lagu:0-2, hari: jumlah hari sejak 1 Jan 2026}
+function kodekan(s){
+  const teks=new TextEncoder().encode([sebaris(s.ibu),sebaris(s.dari),rapikan(s.isi).trim()].join('\n'));
+  const hari=Math.max(0,Math.min(65535,s.hari)), kepala=[1<<4|s.kertas<<2|s.lagu, hari>>8, hari&255];
+  return ke36([...kepala,...cek([...kepala,...teks]),...padatkan([...teks,0])]);
+}
+function bacaKode(kode){
+  const b=dari36(kode.toUpperCase()), kepala=b.slice(0,3);
+  if(b[0]>>4!==1) throw Error('versi');
+  const teks=uraikan(b.slice(5)), c=cek([...kepala,...teks]);
+  if(c[0]!==b[3]||c[1]!==b[4]) throw Error('rusak');
+  const [ibu,dari,...isi]=new TextDecoder('utf-8',{fatal:true}).decode(new Uint8Array(teks)).split('\n');
+  return {ibu,dari,isi:isi.join('\n'),kertas:b[0]>>2&3,lagu:Math.min(2,b[0]&3),hari:b[1]<<8|b[2]};
+}
+
+/* ==================================================================
+   2. PEMBUAT QR  (awalan alamat = mode byte, kode surat = alfanumerik)
+   ================================================================== */
+const QR=(()=>{
+  const ECC={L:[0,7,10,15,20,26,18,20,24,30,18,20,24,26,30,22,24,28,30,28,28,28,28,30,30,26],M:[0,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26,26,28,28,28,28]};
+  const BLK={L:[0,1,1,1,1,1,2,2,2,2,4,4,4,4,4,6,6,6,6,7,8,8,9,9,10,12],M:[0,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16,17,17,18,20,21]};
+  const AN='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:';
+  const modulData=v=>{ let r=(16*v+128)*v+64; if(v>1){ const a=Math.floor(v/7)+2; r-=(25*a-10)*a-55; if(v>6) r-=36; } return r; };
+  const kapasitas=(v,l)=>Math.floor(modulData(v)/8)-ECC[l][v]*BLK[l][v];
+  const kali=(x,y)=>{ let z=0; for(let i=7;i>=0;i--){ z=(z<<1)^((z>>>7)*0x11D); z^=((y>>>i)&1)*x; } return z; };
+  const pembagi=n=>{ const r=new Array(n).fill(0); r[n-1]=1; let a=1; for(let i=0;i<n;i++){ for(let j=0;j<n;j++){ r[j]=kali(r[j],a); if(j+1<n) r[j]^=r[j+1]; } a=kali(a,2); } return r; };
+  const sisa=(d,g)=>{ const r=g.map(()=>0); for(const b of d){ const f=b^r.shift(); r.push(0); g.forEach((c,i)=>r[i]^=kali(c,f)); } return r; };
+  const panjang=(awal,kode,v)=>4+(v<10?8:16)+awal.length*8+4+(v<10?9:11)+Math.floor(kode.length/2)*11+(kode.length%2)*6;
+
+  function pilih(awal,kode){
+    for(let v=1;v<=25;v++){
+      const perlu=panjang(awal,kode,v);
+      if(v<=13&&perlu<=kapasitas(v,'M')*8) return [v,'M'];
+      if(v>9&&perlu<=kapasitas(v,'L')*8) return [v,'L'];
+    }
+    return null;
+  }
+  function buat(awalan,kode){
+    const awal=[...new TextEncoder().encode(awalan)], p=pilih(awal,kode); if(!p) return null;
+    const [v,l]=p, bit=[], tulis=(x,n)=>{ for(let i=n-1;i>=0;i--) bit.push((x>>>i)&1); };
+    tulis(4,4); tulis(awal.length,v<10?8:16); awal.forEach(b=>tulis(b,8));
+    tulis(2,4); tulis(kode.length,v<10?9:11);
+    for(let i=0;i<kode.length;i+=2) i+1<kode.length ? tulis(AN.indexOf(kode[i])*45+AN.indexOf(kode[i+1]),11) : tulis(AN.indexOf(kode[i]),6);
+    const kap=kapasitas(v,l)*8; tulis(0,Math.min(4,kap-bit.length)); tulis(0,(8-bit.length%8)%8);
+    for(let b=0xEC;bit.length<kap;b^=0xEC^0x11) tulis(b,8);
+    const data=[]; for(let i=0;i<bit.length;i+=8) data.push(parseInt(bit.slice(i,i+8).join(''),2));
+    // koreksi galat + susun selang-seling
+    const nb=BLK[l][v], ne=ECC[l][v], total=Math.floor(modulData(v)/8), pendek=nb-total%nb, pj=Math.floor(total/nb), g=pembagi(ne), blok=[];
+    for(let i=0,k=0;i<nb;i++){ const d=data.slice(k,k+pj-ne+(i<pendek?0:1)); k+=d.length; const e=sisa(d,g); if(i<pendek) d.push(null); blok.push(d.concat(e)); }
+    const semua=[]; for(let i=0;i<blok[0].length;i++) for(const b of blok) if(b[i]!==null) semua.push(b[i]);
+    // gambar
+    const n=v*4+17, M=Array.from({length:n},()=>new Array(n).fill(0)), F=Array.from({length:n},()=>new Array(n).fill(0));
+    const set=(x,y,d)=>{ M[y][x]=d?1:0; F[y][x]=1; };
+    for(let i=0;i<n;i++){ set(6,i,i%2===0); set(i,6,i%2===0); }
+    for(const [cx,cy] of [[3,3],[n-4,3],[3,n-4]]) for(let dy=-4;dy<=4;dy++) for(let dx=-4;dx<=4;dx++){ const d=Math.max(Math.abs(dx),Math.abs(dy)),x=cx+dx,y=cy+dy; if(x>=0&&x<n&&y>=0&&y<n) set(x,y,d!==2&&d!==4); }
+    if(v>1){ const na=Math.floor(v/7)+2, lg=Math.ceil((v*4+4)/(na*2-2))*2, pos=[6]; for(let q=n-7;pos.length<na;q-=lg) pos.splice(1,0,q);
+      pos.forEach((x,i)=>pos.forEach((y,j)=>{ if((i===0&&j===0)||(i===0&&j===na-1)||(i===na-1&&j===0)) return; for(let dy=-2;dy<=2;dy++) for(let dx=-2;dx<=2;dx++) set(x+dx,y+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1); })); }
+    const format=k=>{ const d=(l==='L'?1:0)<<3|k; let r=d; for(let i=0;i<10;i++) r=(r<<1)^((r>>>9)*0x537); const b=(d<<10|r)^0x5412, q=i=>(b>>>i)&1;
+      for(let i=0;i<=5;i++) set(8,i,q(i)); set(8,7,q(6)); set(8,8,q(7)); set(7,8,q(8)); for(let i=9;i<15;i++) set(14-i,8,q(i));
+      for(let i=0;i<8;i++) set(n-1-i,8,q(i)); for(let i=8;i<15;i++) set(8,n-15+i,q(i)); set(8,n-8,1); };
+    format(0);
+    if(v>=7){ let r=v; for(let i=0;i<12;i++) r=(r<<1)^((r>>>11)*0x1F25); const b=v<<12|r; for(let i=0;i<18;i++){ const d=(b>>>i)&1,x=n-11+i%3,y=Math.floor(i/3); set(x,y,d); set(y,x,d); } }
+    let k=0; for(let r=n-1;r>=1;r-=2){ if(r===6) r=5; for(let t=0;t<n;t++) for(let j=0;j<2;j++){ const x=r-j,y=((r+1)&2)===0?n-1-t:t; if(!F[y][x]&&k<semua.length*8){ M[y][x]=(semua[k>>>3]>>>(7-(k&7)))&1; k++; } } }
+    const topeng=[(x,y)=>(x+y)%2,(x,y)=>y%2,x=>x%3,(x,y)=>(x+y)%3,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2,(x,y)=>x*y%2+x*y%3,(x,y)=>(x*y%2+x*y%3)%2,(x,y)=>((x+y)%2+x*y%3)%2];
+    const pakai=m=>{ for(let y=0;y<n;y++) for(let x=0;x<n;x++) if(!F[y][x]&&topeng[m](x,y)===0) M[y][x]^=1; };
+    const nilai=()=>{ let s=0,g=0;
+      for(const b of [(a,c)=>M[a][c],(a,c)=>M[c][a]]) for(let a=0;a<n;a++){ let run=0,w=-1,jej=''; for(let c=0;c<n;c++){ const q=b(a,c); jej+=q; if(q===w){ run++; if(run===5) s+=3; else if(run>5) s++; } else { w=q; run=1; } } for(const f of ['10111010000','00001011101']) for(let i=jej.indexOf(f);i>=0;i=jej.indexOf(f,i+1)) s+=40; }
+      for(let y=0;y<n;y++) for(let x=0;x<n;x++){ g+=M[y][x]; if(x&&y&&M[y][x]===M[y-1][x]&&M[y][x]===M[y][x-1]&&M[y][x]===M[y-1][x-1]) s+=3; }
+      return s+Math.floor(Math.abs(g*20-n*n*10)/(n*n))*10; };
+    let baik=0,min=Infinity; for(let m=0;m<8;m++){ pakai(m); format(m); const q=nilai(); if(q<min){ min=q; baik=m; } pakai(m); }
+    pakai(baik); format(baik);
+    return {n,M,v,l};
+  }
+  return {buat};
+})();
+/*INTI-SELESAI*/
+
+/* ==================================================================
+   3. LAGU  (tiga melodi asli, dibunyikan langsung oleh browser)
+   Nada ditulis "nama:ketukan", r = diam, | = batas birama.
+   ================================================================== */
+const LAGU=[
+  {nama:'Kotak musik',alat:'kotak',tempo:104,ketuk:3,pola:[0,1,2,3,2,1],
+   kunci:{F:'F3 C4 F4 A4',Ce:'E3 C4 G4 C5',Dm:'D3 A3 F4 A4',Bb:'Bb3 D4 F4 Bb4',Gm:'G3 D4 G4 Bb4',C7:'C4 E4 G4 Bb4',Fa:'A3 C4 F4 A4',C:'C4 E4 G4 C5'},
+   iring:'F Ce Dm Bb F Gm C7 C F Ce Dm Bb Fa C7 F F Bb Fa Gm Dm Bb F Gm C7 F Ce Dm Bb Fa C7 F F',
+   melodi:`A5:2 C6:1|G5:2 E5:1|F5:1.5 G5:.5 A5:1|D5:2 F5:1|C5:1 F5:1 A5:1|Bb5:2 A5:1|G5:1.5 A5:.5 G5:1|E5:3|
+     A5:2 C6:1|D6:1 C6:1 G5:1|A5:1.5 G5:.5 F5:1|D5:1 F5:1 Bb5:1|A5:2 F5:1|G5:1 A5:1 E5:1|F5:3|r:3|
+     D6:2 C6:1|C6:1 A5:1 F5:1|Bb5:2 A5:1|A5:3|D6:1 C6:1 Bb5:1|A5:2 C6:1|Bb5:1 A5:1 G5:1|G5:3|
+     A5:2 C6:1|D6:1 C6:1 G5:1|A5:1.5 G5:.5 F5:1|D5:1 F5:1 Bb5:1|A5:2 F5:1|G5:1 A5:1 E5:1|F5:3|r:3`},
+  {nama:'Piano',alat:'piano',tempo:68,ketuk:4,pola:[0,1,2,3,2,3,2,1],
+   kunci:{D:'D3 A3 D4 F#4',A:'C#3 A3 C#4 E4',Bm:'B2 F#3 B3 D4',G:'G2 D3 B3 D4',Df:'F#2 D3 A3 D4',Em:'E2 B2 G3 B3',Ab:'A2 E3 A3 C#4'},
+   iring:'D A Bm G Df G Em Ab Bm G D Ab G Ab D D',
+   melodi:`F#5:1.5 E5:.5 D5:1 A4:1|E5:2 C#5:1 E5:1|D5:1.5 C#5:.5 B4:1 F#4:1|B4:3 D5:1|A4:1 D5:1 F#5:1 A5:1|G5:1.5 F#5:.5 D5:2|E5:1 F#5:1 G5:1 E5:1|E5:2 C#5:2|
+     F#5:1.5 G5:.5 F#5:1 D5:1|B5:2 A5:1 G5:1|A5:2 F#5:1 D5:1|E5:3 F#5:1|G5:1 F#5:1 E5:1 D5:1|C#5:1 E5:1 A5:2|F#5:1.5 E5:.5 D5:2|r:4`},
+  {nama:'Gitar',alat:'gitar',tempo:86,ketuk:4,pola:[0,2,1,3,0,2,1,3],
+   kunci:{G:'G2 D3 G3 B3',Em:'E2 B2 G3 B3',C:'C3 E3 G3 C4',D:'D3 A3 D4 F#4',Gb:'B2 D3 G3 B3',Am:'A2 E3 A3 C4'},
+   iring:'G Em C D G Em C D C Gb Am D C D G G',
+   melodi:`B4:1.5 D5:.5 G5:1 D5:1|E5:1.5 D5:.5 B4:2|C5:1 E5:1 D5:1 C5:1|A4:3 B4:1|B4:1.5 D5:.5 G5:1 A5:1|B5:1.5 A5:.5 G5:2|E5:1 G5:1 F#5:1 E5:1|D5:4|
+     E5:1.5 G5:.5 C5:2|D5:1.5 G5:.5 B4:2|C5:1 B4:1 A4:1 C5:1|D5:2 F#5:1 A5:1|G5:1.5 F#5:.5 E5:2|F#5:1 E5:1 D5:1 A4:1|B4:1 A4:.5 G4:2.5|r:4`}
+];
+const Musik=(()=>{
+  const SR=24000, simpan={}; let ctx,keluaran,gema,jadwal=[],jam=0,mulai=0,ke=0,kuat=null,main=-1,hidup=new Set(), pendengar=()=>{};
+  const midi=n=>{ const m=/^([A-G])([#b]?)(\d)$/.exec(n); return {C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0)+(+m[3]+1)*12; };
+  function siapkan(){
+    if(ctx) return;
+    ctx=new (window.AudioContext||window.webkitAudioContext)();
+    try{ navigator.audioSession.type='playback'; }catch(e){}
+    const batas=ctx.createDynamicsCompressor(); batas.threshold.value=-14; batas.connect(ctx.destination);
+    keluaran=ctx.createGain(); keluaran.gain.value=.85; keluaran.connect(batas);
+    const n=ctx.sampleRate*2.2|0, ir=ctx.createBuffer(2,n,ctx.sampleRate);
+    for(let c=0;c<2;c++){ const d=ir.getChannelData(c); let l=0; for(let i=0;i<n;i++){ l+=((Math.random()*2-1)-l)*.35; d[i]=l*Math.pow(1-i/n,3.2); } }
+    const ruang=ctx.createConvolver(); ruang.buffer=ir; gema=ctx.createGain(); gema.gain.value=.28; gema.connect(ruang); ruang.connect(keluaran);
+  }
+  function nada(alat,m){
+    const id=alat+m; if(simpan[id]) return simpan[id];
+    const f=440*Math.pow(2,(m-69)/12), dtk=alat==='kotak'?2.4:alat==='piano'?3.4:2.8, n=SR*dtk|0, buf=ctx.createBuffer(1,n,SR), d=buf.getChannelData(0);
+    if(alat==='gitar'){                                   // senar petik
+      const T=SR/f-.5, N=Math.floor(T), fr=T-N, r=new Float32Array(N+1); let l=0;
+      for(let i=0;i<=N;i++){ l+=((Math.random()*2-1)-l)*.55; r[i]=l; }
+      const r2=r.slice(), pk=Math.max(1,N*.18|0); for(let i=0;i<=N;i++) r[i]=r2[i]-.8*r2[(i+pk)%(N+1)];
+      let sblm=0, ap=0, apIn=0, j=0; const c=(1-fr)/(1+fr), g=Math.pow(.001,1/(f*3.2));
+      for(let i=0;i<n;i++){ const x=r[j], y=g*.5*(x+sblm); sblm=x; ap=c*(y-ap)+apIn; apIn=y; r[j]=ap; d[i]=x*.9; j=(j+1)%N; }
+    } else {
+      const P=alat==='kotak' ? [[1,1,1.5],[2.005,.22,.8],[4.1,.2,.35],[6.8,.1,.14],[9.9,.05,.07]]
+        : [1,2,3,4,5,6,7,8].map(k=>[k*Math.sqrt(1+.0004*k*k),Math.pow(k,-1.35)*Math.exp(-k*f/5200),2.6*Math.pow(220/f,.35)/(1+.45*(k-1))]);
+      for(const [k,a,t] of P){ const w=2*Math.PI*f*k/SR; if(w>2.9) continue; const c=2*Math.cos(w), q=Math.exp(-4.6/(t*SR)); let s1=0,s2=-Math.sin(w),e=a*(alat==='kotak'?.42:.4); for(let i=0;i<n;i++){ d[i]+=s1*e; const s=c*s1-s2; s2=s1; s1=s; e*=q; } }
+    }
+    const masuk=alat==='piano'?110:18, akhir=SR*.25|0; for(let i=0;i<masuk;i++) d[i]*=i/masuk; for(let i=0;i<akhir;i++) d[n-1-i]*=i/akhir;
+    return simpan[id]=buf;
+  }
+  function susun(L){
+    const q=60/L.tempo, ev=[]; let t=0;
+    for(const x of L.melodi.replace(/\|/g,' ').trim().split(/\s+/)){ const [a,b]=x.split(':'); if(a!=='r') ev.push([t*q,midi(a),L.alat==='gitar'?.62:.6]); t+=+b; }
+    const bir=L.iring.split(' ');
+    bir.forEach((k,i)=>{ const nt=L.kunci[k].split(' ').map(midi), tutup=i===bir.length-1; L.pola.forEach((p,j)=>{ if(tutup&&j>0) return; ev.push([(i*L.ketuk+j*L.ketuk/L.pola.length)*q,nt[p],(p===0?.36:.23)]); }); });
+    ev.sort((a,b)=>a[0]-b[0]); ev.lama=bir.length*L.ketuk*q; return ev;
+  }
+  function detak(){
+    if(ctx.state!=='running') return;
+    if(ctx.currentTime>mulai+(jadwal[ke]?jadwal[ke][0]:0)+.5) mulai+=ctx.currentTime-(mulai+(jadwal[ke]?jadwal[ke][0]:0))+.05;   // tertinggal (tab sempat tidur)
+    while(mulai+jadwal[ke][0]<ctx.currentTime+.6){
+      const [t,m,v]=jadwal[ke], s=ctx.createBufferSource(), g=ctx.createGain();
+      s.buffer=nada(LAGU[main].alat,m); g.gain.value=v*(.92+Math.random()*.16); s.connect(g); g.connect(kuat);
+      s.start(Math.max(ctx.currentTime,mulai+t+Math.random()*.008)); hidup.add(s); s.onended=()=>hidup.delete(s);
+      if(++ke>=jadwal.length){ ke=0; mulai+=jadwal.lama; }
+    }
+  }
+  function stop(){
+    clearInterval(jam); if(main<0) return; main=-1;
+    const k=kuat,h=hidup; hidup=new Set(); k.gain.cancelScheduledValues(0); k.gain.setTargetAtTime(0,ctx.currentTime,.12);
+    setTimeout(()=>{ h.forEach(s=>{try{s.stop()}catch(e){}}); k.disconnect(); },700); pendengar(-1);
+  }
+  function putar(i){
+    stop(); siapkan(); ctx.resume();
+    main=i; jadwal=susun(LAGU[i]); ke=0; kuat=ctx.createGain(); kuat.gain.value=1; kuat.connect(keluaran); kuat.connect(gema);
+    mulai=ctx.currentTime+.15; detak(); jam=setInterval(detak,120); pendengar(i);
+  }
+  document.addEventListener('visibilitychange',()=>{ if(ctx&&main>=0) document.hidden?ctx.suspend():ctx.resume(); });
+  return {putar,stop,get main(){return main},saatUbah:f=>pendengar=f,get ctx(){return ctx}};
+})();
+
+/* ==================================================================
+   4. APLIKASI
+   ================================================================== */
+const $=id=>document.getElementById(id), KERTAS=['Krem','Mawar','Pandan','Langit'], WARNA=['#f6e9cc','#f8dcd9','#dcebcb','#d8e7f1'];
+const IDE={
+  'Terima kasih':'Bu, terima kasih untuk semua yang Ibu lakukan, termasuk hal-hal kecil yang dulu tidak pernah aku sadari. ',
+  'Rindu':'Bu, akhir-akhir ini aku sering ingat rumah. Aku rindu suara Ibu dan masakan Ibu. ',
+  'Minta maaf':'Bu, ada hal yang sudah lama ingin aku katakan. Maafkan aku untuk kata-kataku yang pernah melukai Ibu. ',
+  'Selamat Hari Ibu':'Selamat Hari Ibu, Bu. Hari ini aku ingin Ibu tahu betapa beruntungnya aku jadi anak Ibu. '
+};
+const AWAL=Date.UTC(2026,0,1), hariIni=()=>{ const d=new Date(); return Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-AWAL)/864e5); };
+const tanggal=h=>new Date(AWAL+h*864e5).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+const gudang={ ambil(k){ try{ return localStorage.getItem(k) }catch(e){ return null } }, taruh(k,v){ try{ v===null?localStorage.removeItem(k):localStorage.setItem(k,v) }catch(e){} } };
+const tenang=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const kawung='url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><g fill="none" stroke="#e9b23c" stroke-width="1.3"><g id="a"><ellipse cx="10" cy="10" rx="5" ry="11.5" transform="rotate(45 10 10)"/><ellipse cx="30" cy="30" rx="5" ry="11.5" transform="rotate(45 30 30)"/><ellipse cx="30" cy="10" rx="5" ry="11.5" transform="rotate(-45 30 10)"/><ellipse cx="10" cy="30" rx="5" ry="11.5" transform="rotate(-45 10 30)"/></g></g><g fill="#e9b23c"><circle cx="20" cy="20" r="1.6"/><circle r="1.6"/><circle cx="40" r="1.6"/><circle cy="40" r="1.6"/><circle cx="40" cy="40" r="1.6"/></g></svg>')+'")';
+document.querySelectorAll('.lapis,.tutup .dalam').forEach(e=>e.style.backgroundImage=kawung);
+
+function tampil(id){
+  for(const v of ['tulis','hasil','baca','rusak']) $(v).hidden=v!==id;
+  scrollTo(0,0);
+}
+
+/* ---- menulis ---- */
+$('warna').innerHTML=KERTAS.map((k,i)=>`<label><input type="radio" name="kertas" value="${i}"><span data-kertas="${i}"></span>${k}</label>`).join('');
+$('lagu').insertAdjacentHTML('beforeend',LAGU.map((l,i)=>`<div><label><input type="radio" name="lagu" value="${i}"><i></i><span>${l.nama}</span></label><button type="button" class="dengar" data-lagu="${i}" aria-pressed="false" aria-label="Dengarkan ${l.nama}">Dengar</button></div>`).join(''));
+$('ide').innerHTML=Object.keys(IDE).map(k=>`<button type="button">${k}</button>`).join('');
+const f=$('formulir'), surat=()=>({ibu:sebaris($('ibu').value),dari:sebaris($('dari').value),isi:rapikan($('isi').value).trim(),kertas:+f.elements.kertas.value,lagu:+f.elements.lagu.value,hari:hariIni()});
+function segarkan(){
+  const t=$('isi'); t.style.height='auto'; t.style.height=Math.max(294,Math.ceil(t.scrollHeight/42)*42)+'px';
+  $('hitung').textContent=`${t.value.length} dari 1200 huruf`; $('tglTulis').textContent=tanggal(hariIni());
+  $('tulis').dataset.kertas=f.elements.kertas.value;
+}
+function isiForm(s){ $('ibu').value=s.ibu||''; $('dari').value=s.dari||''; $('isi').value=s.isi||''; f.elements.kertas.value=s.kertas||0; f.elements.lagu.value=s.lagu||0; segarkan(); }
+f.addEventListener('input',()=>{ segarkan(); $('salah').hidden=true; gudang.taruh('surat-draf',JSON.stringify(surat())); });
+$('ide').addEventListener('click',e=>{ const k=e.target.textContent; if(!IDE[k]) return; const t=$('isi'), v=t.value.trimEnd(), baru=(v?v+'\n\n':'')+IDE[k]; if(baru.length>1200) return; t.value=baru; t.focus(); t.setSelectionRange(baru.length,baru.length); f.dispatchEvent(new Event('input')); });
+$('lagu').addEventListener('click',e=>{ const b=e.target.closest('.dengar'); if(!b) return; const i=+b.dataset.lagu; if(Musik.main===i) Musik.stop(); else { f.elements.lagu.value=i; f.dispatchEvent(new Event('input')); Musik.putar(i); } });
+Musik.saatUbah(i=>{
+  document.querySelectorAll('.dengar').forEach(b=>{ const on=+b.dataset.lagu===i; b.textContent=on?'Berhenti':'Dengar'; b.setAttribute('aria-pressed',on); });
+  for(const b of ['bunyi','bunyi2']) $(b).textContent=i<0?'Putar lagu':'Matikan lagu';
+});
+function periksa(){
+  const s=surat(), kurang=!s.ibu?['ibu','Tulis dulu nama atau panggilan Ibu di baris “Untuk”.']:!s.isi?['isi','Suratnya masih kosong. Tulis satu kalimat saja sudah cukup.']:!s.dari?['dari','Tulis namamu di baris “Dari” supaya Ibu tahu siapa pengirimnya.']:null;
+  $('salah').hidden=!kurang; if(kurang){ $('salah').textContent=kurang[1]; $(kurang[0]).focus(); return null; }
+  return s;
+}
+
+/* ---- hasil ---- */
+let kini=null;   // {surat, kode, link, qr}
+const lokal=h=>/^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|0\.0\.0\.0|\[)/.test(h)||h.endsWith('.local');
+const ONLINE=/^https?:$/.test(location.protocol)&&!lokal(location.hostname);
+let alamatSimpan=gudang.ambil('surat-alamat');
+const alamatDasar=()=>ONLINE?(location.origin+location.pathname).replace(/index\.html$/,''):alamatSimpan;
+function rapikanAlamat(t){
+  t=t.trim(); if(!t) return null; if(!/^[a-z]+:\/\//i.test(t)) t='https://'+t;
+  try{ const u=new URL(t); if(!/^https?:$/.test(u.protocol)||lokal(u.hostname)||!u.hostname.includes('.')) return null; return (u.origin+u.pathname).replace(/index\.html$/,''); }catch(e){ return null; }
+}
+f.addEventListener('submit',e=>{ e.preventDefault(); const s=periksa(); if(!s) return; Musik.stop(); buatHasil(s); });
+async function buatHasil(s){
+  const dasar=alamatDasar(); kini={surat:s};
+  $('pasang').hidden=!!dasar; $('jadi').hidden=!dasar;
+  if(!dasar){ tampil('hasil'); $('alamat').focus(); return; }
+  kini.kode=kodekan(s); kini.link=dasar+'#'+kini.kode; kini.qr=QR.buat(dasar+'#',kini.kode);
+  if(!kini.qr){ tampil('tulis'); $('salah').textContent='Suratnya terlalu panjang untuk satu barcode. Pendekkan sedikit, terutama bagian yang banyak emoji.'; $('salah').hidden=false; return; }
+  const cm=Math.max(6,Math.ceil((kini.qr.n+8)*.06/.6));
+  $('saran').textContent=`Cetak kartunya selebar ${cm} cm atau lebih supaya mudah di-scan. Kalau Ibu jauh, kirim linknya saja: isinya sama.`;
+  $('wa').href='https://wa.me/?text='+encodeURIComponent(`Ada surat untuk ${s.ibu}, dari ${s.dari}. Buka di sini:\n${kini.link}`);
+  $('kartu').setAttribute('aria-label',`Kartu barcode surat untuk ${s.ibu} dari ${s.dari}`);
+  $('pakaiAlamat').hidden=ONLINE;
+  if(!ONLINE){ $('pakaiAlamat').innerHTML='Barcode ini mengarah ke <span></span>. <button class="polos" style="padding:0;min-height:0">Ganti alamat</button>'; $('pakaiAlamat').firstElementChild.textContent=dasar; $('pakaiAlamat').lastElementChild.onclick=()=>{ $('alamat').value=dasar; $('jadi').hidden=true; $('pasang').hidden=false; $('alamat').focus(); }; }
+  tampil('hasil'); $('jadi').querySelector('h2').focus({preventScroll:true});
+  gambarKartu();
+  try{ await Promise.race([Promise.all([document.fonts.load('60px "Bad Script"','Untuk'),document.fonts.load('500 34px "Alegreya Sans"','Scan')]),new Promise(r=>setTimeout(r,4000))]); gambarKartu(); }catch(e){}
+}
+$('formAlamat').addEventListener('submit',e=>{ e.preventDefault(); const a=rapikanAlamat($('alamat').value); $('salahAlamat').hidden=!!a; if(!a){ $('salahAlamat').textContent='Alamat ini belum bisa dipakai. Contoh yang benar: https://surat-ibu.netlify.app'; return; } gudang.taruh('surat-alamat',a); alamatSimpan=a; buatHasil(kini.surat); });
+
+const KELOPAK=new Path2D('M0 2C-13-9-16-29 0-46 16-29 13-9 0 2Z');
+function bunga(c,x,y,s,r=0){ c.save(); c.translate(x,y); c.scale(s,s); c.rotate(r); c.fillStyle='#fffdf6'; c.strokeStyle='#c4d1b8'; c.lineWidth=1; for(let i=0;i<6;i++){ c.fill(KELOPAK); c.stroke(KELOPAK); c.rotate(Math.PI/3); } c.fillStyle='#e9b23c'; c.beginPath(); c.arc(0,0,6,0,7); c.fill(); c.restore(); }
+function daun(c,x,y,s,r){ c.save(); c.translate(x,y); c.rotate(r); c.scale(s,s); c.fillStyle='#2f7a62'; c.beginPath(); c.moveTo(0,0); c.bezierCurveTo(-26,-24,-22,-66,0,-92); c.bezierCurveTo(22,-66,26,-24,0,0); c.fill(); c.strokeStyle='#1d5a48'; c.lineWidth=2; c.beginPath(); c.moveTo(0,0); c.lineTo(0,-78); c.stroke(); c.restore(); }
+function gambarKartu(){
+  const k=$('kartu'), c=k.getContext('2d'), {surat:s,qr}=kini, W=1080,H=1350, B=54;
+  c.fillStyle='#123f32'; c.fillRect(0,0,W,H);
+  c.strokeStyle='#e9b23c'; c.lineWidth=2; const u=54;                       // bingkai kawung
+  for(let y=0;y<H+u;y+=u) for(let x=0;x<W+u;x+=u) if(x<B||x>=W-B||y<B||y>=H-B){ const t=((x+y)/u)%2?-1:1; c.beginPath(); c.ellipse(x+u/2,y+u/2,12.5,32,t*Math.PI/4,0,7); c.stroke(); }
+  c.fillStyle=WARNA[s.kertas]; c.fillRect(B,B,W-2*B,H-2*B);
+  c.textAlign='center'; c.fillStyle='#1f2f5c';
+  const tulis=(t,y,uk,lebar)=>{ do{ c.font=`${uk}px "Bad Script","Segoe Script",cursive`; uk-=2; }while(c.measureText(t).width>lebar&&uk>26); c.fillText(t,W/2,y,lebar); };
+  tulis('Untuk '+s.ibu,190,84,840);
+  // prangko berisi barcode
+  const px=Math.floor(740/(qr.n+8)), q=px*qr.n, sisi=780, X=(W-sisi)/2, Y=250, lub=sisi/26;
+  c.save(); c.shadowColor='#0004'; c.shadowBlur=18; c.shadowOffsetY=7; c.fillStyle='#fff'; c.beginPath();
+  c.moveTo(X,Y);
+  for(const [dx,dy,x0,y0] of [[1,0,X,Y],[0,1,X+sisi,Y],[-1,0,X+sisi,Y+sisi],[0,-1,X,Y+sisi]]) for(let i=0;i<26;i+=2){ const a=x0+dx*(i+1.5)*lub, b=y0+dy*(i+1.5)*lub, sd=Math.atan2(-dy,-dx); c.lineTo(a-dx*lub*.34,b-dy*lub*.34); c.arc(a,b,lub*.34,sd,sd+Math.PI,true); }
+  c.closePath(); c.fill(); c.restore();
+  const ox=Math.round((W-q)/2), oy=Math.round(Y+(sisi-q)/2); c.fillStyle='#0d3328';
+  for(let y=0;y<qr.n;y++) for(let x=0;x<qr.n;x++) if(qr.M[y][x]) c.fillRect(ox+x*px,oy+y*px,px,px);
+  // setangkai melati, di luar area barcode
+  daun(c,118,1070,1.15,-.5); daun(c,150,1090,1.1,2.2); daun(c,110,1080,1,-1.9); bunga(c,124,1068,1.25,.2); bunga(c,212,1128,.8,.5);
+  daun(c,966,262,1.1,.5); daun(c,950,236,1,-1.4); bunga(c,960,250,1.15,.35);
+  c.fillStyle='#1f2f5c'; tulis('dari '+s.dari,1130,56,600);
+  c.font='500 35px "Alegreya Sans","Segoe UI",sans-serif'; c.fillText('Arahkan kamera HP ke barcode,',W/2,1206); c.fillText('lalu ketuk segel suratnya.',W/2,1250);
+}
+$('unduh').onclick=()=>$('kartu').toBlob(b=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='surat-untuk-'+(kini.surat.ibu.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'ibu')+'.png'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),9000); },'image/png');
+$('salin').onclick=async()=>{ let ok=true; try{ await navigator.clipboard.writeText(kini.link); }catch(e){ const t=document.createElement('textarea'); t.value=kini.link; document.body.append(t); t.select(); ok=document.execCommand('copy'); t.remove(); } $('salin').textContent=ok?'Link tersalin':'Gagal menyalin, coba lagi'; setTimeout(()=>$('salin').textContent='Salin link surat',2500); };
+$('coba').onclick=()=>bukaAmplop(bacaKode(kini.kode),'hasil');
+$('lihat').onclick=()=>{ const s=periksa(); if(s){ Musik.stop(); bukaAmplop(s,'tulis'); } };
+$('baru').onclick=()=>{ gudang.taruh('surat-draf',null); isiForm({}); tampil('tulis'); $('ibu').focus(); };
+document.querySelectorAll('[data-ke]').forEach(b=>b.onclick=()=>tampil(b.dataset.ke));
+
+/* ---- membaca ---- */
+let asal=null, aktif=null, nomor=0;
+function bukaAmplop(s,dari=null){
+  nomor++; asal=dari; aktif=s; $('baca').dataset.kertas=s.kertas;
+  $('bIbu').textContent='Untuk '+s.ibu; $('bDari').textContent='dari '+s.dari;
+  $('amplop').className='amplop'; $('panggung').classList.remove('pergi'); $('panggung').hidden=false; $('terbuka').hidden=true;
+  $('segel').disabled=false; $('keluar').hidden=!dari; $('bunyi').hidden=true; $('balas').hidden=!!dari; Kelopak.stop();
+  tampil('baca');
+}
+const tunggu=ms=>new Promise(r=>setTimeout(r,tenang?0:ms));
+$('segel').onclick=async()=>{
+  const no=nomor, a=$('amplop'); $('segel').disabled=true; Musik.putar(aktif.lagu); $('bunyi').hidden=false;
+  for(const [kelas,ms] of [['pecah',480],['buka',800],['naik',900]]){ a.classList.add(kelas); await tunggu(ms); if(no!==nomor) return; }
+  $('panggung').classList.add('pergi'); await tunggu(450); if(no!==nomor) return;
+  $('panggung').hidden=true; $('sTgl').textContent=tanggal(aktif.hari); $('sIbu').textContent='Untuk '+aktif.ibu+','; $('sDari').textContent='Dari '+aktif.dari;
+  tulisSurat(); $('terbuka').hidden=false; scrollTo(0,0); $('lembar').focus({preventScroll:true}); Kelopak.mulai();
+};
+function tulisSurat(){          // kata muncul berurutan, kira-kira secepat orang menulis cepat
+  const p=$('sIsi'); $('lembar').classList.remove('selesai'); p.textContent=''; let t=.9;
+  for(const k of aktif.isi.split(/(\s+)/)){ if(!k) continue; if(/^\s/.test(k)){ p.append(k); if(k.includes('\n')) t+=.35; continue; } const s=document.createElement('span'); s.textContent=k; s.style.animationDelay=t.toFixed(2)+'s'; t+=.04+k.length*.026+(/[.!?…]$/.test(k)?.25:0); p.append(s); }
+}
+$('lembar').addEventListener('click',()=>$('lembar').classList.add('selesai'));   // ketuk surat = tampilkan semua
+$('lagi').onclick=()=>{ scrollTo({top:0,behavior:tenang?'auto':'smooth'}); tulisSurat(); $('lembar').focus({preventScroll:true}); };
+$('bunyi').onclick=$('bunyi2').onclick=()=>Musik.main<0?Musik.putar(aktif.lagu):Musik.stop();
+$('keluar').onclick=()=>{ nomor++; Musik.stop(); Kelopak.stop(); tampil(asal); };
+const keTulis=()=>{ nomor++; Musik.stop(); Kelopak.stop(); history.replaceState(null,'',location.pathname+location.search); tampil('tulis'); segarkan(); };
+$('balas').onclick=$('rusakTulis').onclick=keTulis;
+
+const Kelopak=(()=>{
+  const k=$('kelopak'), c=k.getContext('2d'); let id=0, b=[], W,H,lalu,umur=0;
+  const ukur=()=>{ const d=Math.min(2,devicePixelRatio||1); W=innerWidth; H=innerHeight; k.width=W*d; k.height=H*d; c.setTransform(d,0,0,d,0,0); };
+  const satu=y=>({x:Math.random()*W,y,s:.2+Math.random()*.22,v:20+Math.random()*26,r:Math.random()*6,w:(Math.random()-.5)*1.1,f:Math.random()*6,utuh:Math.random()<.4});
+  const bingkai=t=>{ id=requestAnimationFrame(bingkai); const dt=Math.min(.05,(t-(lalu||t))/1000); lalu=t; umur+=dt; c.clearRect(0,0,W,H);
+    for(const p of b){ p.y+=p.v*dt; p.f+=dt; p.x+=Math.sin(p.f)*14*dt; p.r+=p.w*dt; if(p.y>H+30){ if(umur>12&&b.length>6){ p.hilang=true; continue; } Object.assign(p,satu(-30)); }
+      if(p.utuh) bunga(c,p.x,p.y,p.s,p.r); else { c.save(); c.translate(p.x,p.y); c.rotate(p.r); c.scale(p.s*(.45+.55*Math.abs(Math.cos(p.f*1.3))),p.s); c.fillStyle='#fffdf6'; c.strokeStyle='#c4d1b8'; c.fill(KELOPAK); c.stroke(KELOPAK); c.restore(); } }
+    b=b.filter(p=>!p.hilang); };   // setelah 12 detik tinggal beberapa, supaya surat nyaman dibaca
+  addEventListener('resize',()=>{ if(id) ukur(); });
+  return { mulai(){ if(tenang||id) return; ukur(); lalu=0; umur=0; b=Array.from({length:Math.min(26,12+W/70|0)},()=>satu(-Math.random()*H)); id=requestAnimationFrame(bingkai); }, stop(){ cancelAnimationFrame(id); id=0; c.clearRect(0,0,k.width,k.height); } };
+})();
+
+/* ---- mulai ---- */
+function arahkan(){
+  const kode=location.hash.slice(1);
+  if(!kode){ tampil('tulis'); segarkan(); return; }
+  try{ bukaAmplop(bacaKode(kode)); }catch(e){ nomor++; Musik.stop(); Kelopak.stop(); tampil('rusak'); }
+}
+let draf={}; try{ draf=JSON.parse(gudang.ambil('surat-draf'))||{}; }catch(e){}
+isiForm(draf); addEventListener('hashchange',arahkan); addEventListener('resize',()=>{ if(!$('tulis').hidden) segarkan(); });
+arahkan(); document.fonts?.ready.then(()=>{ if(!$('tulis').hidden) segarkan(); });
+</script>
+</body>
+</html>
