@@ -94,14 +94,6 @@ legend{padding:0;font-weight:700;font-size:21px;margin-bottom:10px}
 .hasil canvas{display:block;width:100%;height:auto;box-shadow:0 26px 44px -20px #06231a}
 .hasil h2{font-size:38px;margin-bottom:10px}
 .aksi{display:grid;gap:12px;margin:22px 0 10px}
-.pasang{background:var(--kertas);color:var(--tinta);padding:30px clamp(20px,5vw,38px);max-width:640px;margin:0 auto}
-.pasang h2{font-size:32px;margin-bottom:8px}
-.pasang ol{padding-left:24px;margin:14px 0 20px}
-.pasang li{margin-bottom:8px;padding-left:4px}
-.pasang label{font-weight:700;display:block;margin-bottom:6px}
-.pasang input{width:100%;height:54px;border:2px solid var(--tinta);border-radius:6px;background:#fff;padding:0 14px}
-.pasang .tombol{margin-top:14px;color:var(--melati)}
-.pasang .polos{display:block;margin:8px auto 0}
 
 /* ---------- amplop ---------- */
 #baca{min-height:100vh;min-height:100dvh;position:relative;overflow:hidden}
@@ -231,23 +223,7 @@ legend{padding:0;font-weight:700;font-size:21px;margin-bottom:10px}
 
 <!-- ================= HASIL ================= -->
 <main id="hasil" class="wadah" hidden>
-  <section class="pasang" id="pasang" hidden>
-    <h2>Satu langkah lagi</h2>
-    <p>File ini masih ada di perangkatmu, jadi HP Ibu belum bisa membukanya. Online-kan dulu, cukup sekali:</p>
-    <ol>
-      <li>Buka <a href="https://app.netlify.com/drop" target="_blank" rel="noopener">app.netlify.com/drop</a> dan masuk dengan akun gratis.</li>
-      <li>Seret folder yang berisi <b>index.html</b> ke halaman itu.</li>
-      <li>Salin alamat yang muncul, lalu tempel di bawah.</li>
-    </ol>
-    <form id="formAlamat" novalidate>
-      <label for="alamat">Alamat online aplikasi ini</label>
-      <input id="alamat" inputmode="url" placeholder="https://surat-ibu.netlify.app" autocomplete="off">
-      <p class="salah" id="salahAlamat" role="alert" hidden></p>
-      <button class="tombol utama">Pakai alamat ini</button>
-    </form>
-    <button class="polos" data-ke="tulis">Kembali ke surat</button>
-  </section>
-  <section class="hasil" id="jadi" hidden>
+  <section class="hasil" id="jadi">
     <canvas id="kartu" width="1080" height="1350" role="img"></canvas>
     <div>
       <h2 tabindex="-1">Barcode suratmu sudah jadi</h2>
@@ -258,7 +234,6 @@ legend{padding:0;font-weight:700;font-size:21px;margin-bottom:10px}
         <button class="tombol" id="salin">Salin link surat</button>
         <button class="tombol" id="coba">Coba buka suratnya</button>
       </div>
-      <p class="kecil" id="pakaiAlamat" hidden></p>
       <button class="polos" data-ke="tulis">Ubah surat</button>
       <button class="polos" id="baru" style="margin-left:18px">Tulis surat baru</button>
     </div>
@@ -618,32 +593,22 @@ function periksa(){
 
 /* ---- hasil ---- */
 let kini=null;   // {surat, kode, link, qr}
-const lokal=h=>/^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|0\.0\.0\.0|\[)/.test(h)||h.endsWith('.local');
-const ONLINE=/^https?:$/.test(location.protocol)&&!lokal(location.hostname);
-let alamatSimpan=gudang.ambil('surat-alamat');
-const alamatDasar=()=>ONLINE?(location.origin+location.pathname).replace(/index\.html$/,''):alamatSimpan;
-function rapikanAlamat(t){
-  t=t.trim(); if(!t) return null; if(!/^[a-z]+:\/\//i.test(t)) t='https://'+t;
-  try{ const u=new URL(t); if(!/^https?:$/.test(u.protocol)||lokal(u.hostname)||!u.hostname.includes('.')) return null; return (u.origin+u.pathname).replace(/index\.html$/,''); }catch(e){ return null; }
-}
+// Semua barcode mengarah ke alamat ini, dari mana pun aplikasinya dibuka. Kalau diubah, barcode lama tetap memakai alamat lama.
+const ALAMAT='https://yukmain.id/surat-untuk-ibu/';
 f.addEventListener('submit',e=>{ e.preventDefault(); const s=periksa(); if(!s) return; Musik.stop(); buatHasil(s); });
 async function buatHasil(s){
-  const dasar=alamatDasar(); kini={surat:s};
-  $('pasang').hidden=!!dasar; $('jadi').hidden=!dasar;
-  if(!dasar){ tampil('hasil'); $('alamat').focus(); return; }
-  kini.kode=kodekan(s); kini.link=dasar+'#'+kini.kode; kini.qr=QR.buat(dasar+'#',kini.kode);
+  kini={surat:s};
+  kini.kode=kodekan(s); kini.link=ALAMAT+'#'+kini.kode; kini.qr=QR.buat(ALAMAT+'#',kini.kode);
   if(!kini.qr){ tampil('tulis'); $('salah').textContent='Suratnya terlalu panjang untuk satu barcode. Pendekkan sedikit, terutama bagian yang banyak emoji.'; $('salah').hidden=false; return; }
   const cm=Math.max(6,Math.ceil((kini.qr.n+8)*.06/.6));
   $('saran').textContent=`Cetak kartunya selebar ${cm} cm atau lebih supaya mudah di-scan. Kalau Ibu jauh, kirim linknya saja: isinya sama.`;
   $('wa').href='https://wa.me/?text='+encodeURIComponent(`Ada surat untuk ${s.ibu}, dari ${s.dari}. Buka di sini:\n${kini.link}`);
   $('kartu').setAttribute('aria-label',`Kartu barcode surat untuk ${s.ibu} dari ${s.dari}`);
-  $('pakaiAlamat').hidden=ONLINE;
-  if(!ONLINE){ $('pakaiAlamat').innerHTML='Barcode ini mengarah ke <span></span>. <button class="polos" style="padding:0;min-height:0">Ganti alamat</button>'; $('pakaiAlamat').firstElementChild.textContent=dasar; $('pakaiAlamat').lastElementChild.onclick=()=>{ $('alamat').value=dasar; $('jadi').hidden=true; $('pasang').hidden=false; $('alamat').focus(); }; }
   tampil('hasil'); $('jadi').querySelector('h2').focus({preventScroll:true});
   gambarKartu();
   try{ await Promise.race([Promise.all([document.fonts.load('60px "Bad Script"','Untuk'),document.fonts.load('500 34px "Alegreya Sans"','Scan')]),new Promise(r=>setTimeout(r,4000))]); gambarKartu(); }catch(e){}
 }
-$('formAlamat').addEventListener('submit',e=>{ e.preventDefault(); const a=rapikanAlamat($('alamat').value); $('salahAlamat').hidden=!!a; if(!a){ $('salahAlamat').textContent='Alamat ini belum bisa dipakai. Contoh yang benar: https://surat-ibu.netlify.app'; return; } gudang.taruh('surat-alamat',a); alamatSimpan=a; buatHasil(kini.surat); });
+
 
 const KELOPAK=new Path2D('M0 2C-13-9-16-29 0-46 16-29 13-9 0 2Z');
 function bunga(c,x,y,s,r=0){ c.save(); c.translate(x,y); c.scale(s,s); c.rotate(r); c.fillStyle='#fffdf6'; c.strokeStyle='#c4d1b8'; c.lineWidth=1; for(let i=0;i<6;i++){ c.fill(KELOPAK); c.stroke(KELOPAK); c.rotate(Math.PI/3); } c.fillStyle='#e9b23c'; c.beginPath(); c.arc(0,0,6,0,7); c.fill(); c.restore(); }
